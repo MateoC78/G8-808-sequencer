@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-// colors (the ST7789 here is BGR565)
+// colors
 #define UI_BLACK        0x0000
 #define UI_WHITE        0xFFFF
 #define UI_GRAY         0x8410
@@ -40,5 +40,8 @@ void UI_DrawCell(uint8_t track, uint8_t step, bool on, bool accent);
 void UI_DrawTrack(uint8_t track, uint16_t steps, uint16_t accent);
 void UI_DrawPlayhead(int8_t step);                  
 void UI_DrawStatus(bool playing, uint16_t bpm, uint32_t underruns);
+void UI_DrawCursor(uint8_t track, uint8_t step, bool show);   
+
+#define CURSOR_COLOR    UI_YELLOW
 
 #endif

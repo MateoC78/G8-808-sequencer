@@ -37,6 +37,20 @@
 #define UI_STEP             1
 #define UI_STATUS           2
 #define UI_PATTERN          3
+#define UI_CELL             4
+#define UI_CURSOR           5
+
+// Grid position, track in top 4 bits and step in bottom 4
+#define CELL(track, step)   ((uint8_t)(((track) << 4) | ((step) & 0x0F)))
+#define CELL_TRACK(v)       ((uint8_t)((v) >> 4))
+#define CELL_STEP(v)        ((uint8_t)((v) & 0x0F))
+
+// Edit FIFO messages
+
+// Joystick
+#define JOY_THRESHOLD       1000    // how far the stick moves before cursor does
+#define REPEAT_DELAY        350     // time in ms before a hold repeats move
+#define REPEAT_RATE         110     // repeat move in ms after holding
 
 // Buttons
 #define BTN_SW1              0x02
@@ -81,12 +95,15 @@ void Idle_Thread(void);
 void Mix_Thread(void);
 void UI_Thread(void);
 void Read_Buttons(void);
+void Cursor_Thread(void);
+void seq_init(void);
 
 /*******************************Background Threads**********************************/
 
 /********************************Periodic Threads***********************************/
 
 /********************************Periodic Threads***********************************/
+void Update_Cursor(void);
 
 /*******************************Aperiodic Threads***********************************/
 

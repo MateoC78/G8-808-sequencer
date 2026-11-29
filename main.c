@@ -56,10 +56,14 @@ int main(void)
     G8RTOS_AddThread(UI_Thread, 3, "display");
     G8RTOS_AddThread(Mix_Thread, 1, "mix");
     G8RTOS_AddThread(Read_Buttons, 5, "buttons");
+    G8RTOS_AddThread(Cursor_Thread, 5, "cursor");
 
     // add periodic and aperiodic events here (check multimod_mic.h and multimod_buttons.h for defines)
     G8RTOS_Add_APeriodicEvent(Sample_Handler, 1, DAC_INTERRUPT);
     G8RTOS_Add_APeriodicEvent(Button_Handler, 4, INT_GPIOE);   
+    
+    // periodic threads
+    G8RTOS_Add_PeriodicEvent(Update_Cursor, 20, 3);
 
 
 

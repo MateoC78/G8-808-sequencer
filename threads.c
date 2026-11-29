@@ -15,6 +15,7 @@
 
 
 /*********************************Global Variables**********************************/
+extern uint32_t SystemTime;
 Pattern pattern;
 Sequencer seq;
 volatile uint32_t underruns = 0;    // DAC ready to output block that isn't ready
@@ -25,9 +26,15 @@ static volatile uint8_t playHalf = 0;
 static volatile uint8_t playIndex = 0;
 static volatile bool blockReady = true;
 
+
+// demo patterns to play before cursor implementation
 static const uint16_t demoKick[] = {0x1111, 0x0509, 0x5191, 0x9249};
 static const uint16_t demoAccent[] = {0x0001, 0x0101, 0x0101, 0x0001};
 #define NUM_DEMOS (sizeof(demoKick) / sizeof(demoKick[0]))
+
+// Cursor position
+static volatile uint8_t cursorTrack = 0;
+static volatile uint8_t cursorStep = 0;
 
 /*********************************Global Variables**********************************/
 
@@ -65,7 +72,7 @@ void Mix_Thread(void) {
     TimerEnable(TIMER1_BASE, TIMER_A);
 
     while (1) {
-        G8RTOS_WaitSemaphore(&sem_Mix);     // a half just finished playing
+        G8RTOS_WaitSemaphore(&sem_Mix);     // a half of the buffer just finished playing
 
         uint16_t *out = audioBuf[playHalf ^ 1];     // half that is not playing
         uint32_t samplesPerStep = (SAMPLE_RATE_HZ * 15) / seq.bpm;
@@ -111,7 +118,10 @@ void UI_Thread(void) {
     UI_DrawScreen();
     for (t = 0; t < NUM_TRACKS; t++) UI_DrawTrack(t, pattern.steps[t], pattern.accent[t]);
     UI_DrawStatus(seq.playing, seq.bpm, underruns);
+    UI_DrawCursor(cursorTrack, cursorStep, true);
     G8RTOS_SignalSemaphore(&sem_SPIA);
+
+    uint8_t shownCursor = CELL(cursorTrack, cursorStep);
 
     while(1) {
         msg = (uint32_t)G8RTOS_ReadFIFO(UI_FIFO);
@@ -129,6 +139,16 @@ void UI_Thread(void) {
             case UI_PATTERN:
                 for (t = 0; t < NUM_TRACKS; t++) UI_DrawTrack(t, pattern.steps[t], pattern.accent[t]); 
                 break;
+            case UI_CELL:
+                uint8_t v = UI_MSG_VALUE(msg), ct = CELL_TRACK(v), cs = CELL_STEP(v);
+                UI_DrawCell(ct, cs, (pattern.steps[ct] >> cs) & 1, (pattern.accent[ct] >> cs) & 1);
+                break;
+            case UI_CURSOR:
+                // erase old cursor and draw new
+                UI_DrawCursor(CELL_TRACK(shownCursor), CELL_STEP(shownCursor), false);
+                shownCursor = UI_MSG_VALUE(msg);
+                UI_DrawCursor(CELL_TRACK(shownCursor), CELL_STEP(shownCursor), true);
+                break;
         }
 
         if (underruns != shownUnderruns) {
@@ -140,8 +160,6 @@ void UI_Thread(void) {
 }
 
 void Read_Buttons(void) {
-
-    // Initialize / declare any variables here
     uint8_t buttons;
     uint8_t prev_buttons = 0;
     uint8_t pressed;
@@ -149,7 +167,7 @@ void Read_Buttons(void) {
 
     while(1) {
 
-        // wait for button semaphore
+        // wait for button semaphore and debounce
         G8RTOS_WaitSemaphore(&sem_Buttons);
         sleep(15);
 
@@ -188,9 +206,60 @@ void Read_Buttons(void) {
     }
 }
 
+void Cursor_Thread(void) {
+    int8_t lastDx = 0;
+    int8_t lastDy = 0;
+    uint32_t nextRepeat = 0;
+
+    while(1) {
+        uint32_t xy = (uint32_t)G8RTOS_ReadFIFO(JOYSTICK_FIFO);
+        int32_t x = (int32_t)((xy >> 16) & 0xFFF) - JOYSTICK_CENTER;
+        int32_t y = (int32_t)(xy & 0xFFF) - JOYSTICK_CENTER;
+
+        int8_t dx = 0, dy = 0;
+        if (x > JOY_THRESHOLD || x < -JOY_THRESHOLD || y > JOY_THRESHOLD || y < -JOY_THRESHOLD) {
+            if ((x < 0 ? -x : x) > (y < 0 ? -y : y)) dx = (x > 0) ? -1 : 1;
+            else                                     dy = (y > 0) ? 1 : -1;   // + = up
+        }
+
+
+        bool move = false;
+        if (dx != lastDx || dy != lastDy) {
+            move = (dx || dy);
+            nextRepeat = SystemTime + REPEAT_DELAY;
+        } else if ((dx || dy) && (int32_t)(SystemTime - nextRepeat) >= 0) {
+            move = true;
+            nextRepeat = SystemTime + REPEAT_RATE;
+        }
+
+        lastDx = dx;
+        lastDy = dy;
+
+        if (!move) continue;
+
+        int8_t t = (int8_t)cursorTrack - dy;
+        int8_t s = (int8_t)cursorStep + dx;
+        if (t < 0) t = 0;
+        if (t >= NUM_TRACKS) t = NUM_TRACKS - 1;
+        s &= 15;
+
+        cursorTrack = (uint8_t)t;
+        cursorStep = (uint8_t)s;
+        G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_CURSOR, CELL(t,s)));
+    }
+}
+
 
 /********************************Periodic Threads***********************************/
+void Update_Cursor(void) {
 
+    // read joystick values
+    uint32_t joystick_xy = (uint32_t)JOYSTICK_GETXY();
+
+    // push joystick value to fifo
+    G8RTOS_WriteFIFO(JOYSTICK_FIFO, joystick_xy);
+    return;
+}
 
 /*******************************Aperiodic Threads***********************************/
 

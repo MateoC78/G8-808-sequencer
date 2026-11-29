@@ -93,6 +93,16 @@ void UI_DrawStatus(bool playing, uint16_t bpm, uint32_t underruns) {
     UI_Number(196, 40, underruns, 4, 2, underruns ? UI_RED : UI_WHITE, UI_BLACK);
 }
 
+void UI_DrawCursor(uint8_t track, uint8_t step, bool show) {
+    int16_t x = GRID_X + step * STEP_W - 1;
+    int16_t y = GRID_Y + track * ROW_H - 1;
+    uint16_t color = show ? CURSOR_COLOR : UI_BLACK;
+    UI_Rect(x, y, CELL_W + 2, 1, color);                // top
+    UI_Rect(x, y + CELL_H + 1, CELL_W + 2, 1, color);   // bottom
+    UI_Rect(x, y, 1, CELL_H + 2, color);                // left
+    UI_Rect(x + CELL_W + 1, y, 1, CELL_H + 2, color);   // right
+}
+
 void UI_DrawScreen(void) {
     uint8_t t, beat;
     ST7789_Fill(UI_BLACK);

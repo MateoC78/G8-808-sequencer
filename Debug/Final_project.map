@@ -1,34 +1,34 @@
 ******************************************************************************
                   TI ARM Linker PC v20.2.7                     
 ******************************************************************************
->> Linked Tue Nov 24 22:49:56 2026
+>> Linked Sat Nov 28 18:34:49 2026
 
 OUTPUT FILE NAME:   <Final_project.out>
-ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00003be9
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00003f4d
 
 
 MEMORY CONFIGURATION
 
          name            origin    length      used     unused   attr    fill
 ----------------------  --------  ---------  --------  --------  ----  --------
-  FLASH                 00000000   00040000  0000447f  0003bb81  R  X
-  SRAM                  20000000   00008000  00006a7d  00001583  RW X
+  FLASH                 00000000   00040000  000047eb  0003b815  R  X
+  SRAM                  20000000   00008000  00006a81  0000157f  RW X
 
 
 SEGMENT ALLOCATION MAP
 
 run origin  load origin   length   init length attrs members
 ----------  ----------- ---------- ----------- ----- -------
-00000000    00000000    00004488   00004488    r-x
+00000000    00000000    000047f0   000047f0    r-x
   00000000    00000000    0000026c   0000026c    r-- .intvecs
-  0000026c    0000026c    00003cd6   00003cd6    r-x .text
-  00003f44    00003f44    000004fd   000004fd    r-- .const
-  00004448    00004448    00000040   00000040    r-- .cinit
-20000000    20000000    00006a7d   00000000    rw-
+  0000026c    0000026c    0000403a   0000403a    r-x .text
+  000042a8    000042a8    000004fd   000004fd    r-- .const
+  000047a8    000047a8    00000048   00000048    r-- .cinit
+20000000    20000000    00006a81   00000000    rw-
   20000000    20000000    0000026c   00000000    rw- .vtable
   2000026c    2000026c    00006604   00000000    rw- .bss
   20006870    20006870    00000200   00000000    rw- .stack
-  20006a70    20006a70    0000000d   00000000    rw- .data
+  20006a70    20006a70    00000011   00000000    rw- .data
 
 
 SECTION ALLOCATION MAP
@@ -39,135 +39,136 @@ section   page    origin      length       input sections
 .intvecs   0    00000000    0000026c     
                   00000000    0000026c     tm4c123gh6pm_startup_ccs.obj (.intvecs)
 
-.text      0    0000026c    00003cd6     
-                  0000026c    00000774     G8RTOS_Scheduler.obj (.text)
-                  000009e0    000006d0     multimod_ST7789.obj (.text)
-                  000010b0    0000065c     ui.obj (.text)
-                  0000170c    000004f8     threads.obj (.text)
-                  00001c04    000004a8     uartstdio.obj (.text)
-                  000020ac    000002e0     multimod_BMI160.obj (.text)
-                  0000238c    0000023c     multimod_i2c.obj (.text)
-                  000025c8    000001c8     multimod_dac.obj (.text)
-                  00002790    0000018c     multimod_spi.obj (.text)
-                  0000291c    0000016c     driverlib.lib : gpio.obj (.text:GPIOPadConfigSet)
-                  00002a88    0000015c     synth.obj (.text)
-                  00002be4    00000148     multimod_PCA9555.obj (.text)
-                  00002d2c    00000130     G8RTOS_IPC.obj (.text)
-                  00002e5c    00000128     multimod_joystick.obj (.text)
-                  00002f84    00000118     driverlib.lib : sysctl.obj (.text:SysCtlClockGet)
-                  0000309c    00000114     main.obj (.text)
-                  000031b0    00000110     multimod_PCA9956B.obj (.text)
-                  000032c0    000000f4     driverlib.lib : sysctl.obj (.text:SysCtlClockSet)
-                  000033b4    000000cc     multimod_uart.obj (.text)
-                  00003480    000000b0     G8RTOS_Semaphores.obj (.text)
-                  00003530    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
-                  000035cc    00000088     multimod_buttons.obj (.text)
-                  00003654    0000007a     driverlib.lib : adc.obj (.text:ADCSequenceStepConfigure)
-                  000036ce    0000007a     rtsv7M4_T_le_v4SPD16_eabi.lib : memset_t2.asm.obj (.text)
-                  00003748    00000068     driverlib.lib : interrupt.obj (.text:IntEnable)
-                  000037b0    00000068     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
-                  00003818    00000060     driverlib.lib : timer.obj (.text:TimerConfigure)
-                  00003878    00000058                   : gpio.obj (.text:GPIOIntTypeSet)
-                  000038d0    00000050     G8RTOS_SchedulerASM.obj (.text)
-                  00003920    0000004e     driverlib.lib : adc.obj (.text:ADCSequenceConfigure)
-                  0000396e    00000002     rtsv7M4_T_le_v4SPD16_eabi.lib : div0.asm.obj (.text)
-                  00003970    0000004c     driverlib.lib : gpio.obj (.text:GPIOPinConfigure)
-                  000039bc    0000004c                   : i2c.obj (.text:I2CMasterInitExpClk)
-                  00003a08    00000046                   : uart.obj (.text:UARTConfigSetExpClk)
-                  00003a4e    00000002     --HOLE-- [fill = 0]
-                  00003a50    00000044     rtsv7M4_T_le_v4SPD16_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
-                  00003a94    00000040                                   : u_divt2.asm.obj (.text)
-                  00003ad4    0000003c     driverlib.lib : ssi.obj (.text:SSIConfigSetExpClk)
-                  00003b10    00000038                   : sysctl.obj (.text:SysCtlPeripheralPresent)
-                  00003b48    00000038                   : sysctl.obj (.text:SysCtlPeripheralReady)
-                  00003b80    00000034                   : interrupt.obj (.text:IntRegister)
-                  00003bb4    00000034                   : sysctl.obj (.text:SysCtlPeripheralEnable)
-                  00003be8    00000034     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
-                  00003c1c    0000002e     driverlib.lib : adc.obj (.text:ADCIntStatus)
-                  00003c4a    0000002c                   : gpio.obj (.text:GPIODirModeSet)
-                  00003c76    00000002     --HOLE-- [fill = 0]
-                  00003c78    00000024                   : interrupt.obj (.text:IntPrioritySet)
-                  00003c9c    00000020                   : uart.obj (.text:UARTDisable)
-                  00003cbc    0000001e                   : adc.obj (.text:ADCSequenceDataGet)
-                  00003cda    00000002     --HOLE-- [fill = 0]
-                  00003cdc    0000001c                   : systick.obj (.text:SysTickIntRegister)
-                  00003cf8    0000001a                   : gpio.obj (.text:GPIOPinTypeGPIOOutput)
-                  00003d12    00000018                   : adc.obj (.text:ADCProcessorTrigger)
-                  00003d2a    00000016                   : gpio.obj (.text:GPIOPinTypeADC)
-                  00003d40    00000016                   : gpio.obj (.text:GPIOPinTypeGPIOInput)
-                  00003d56    00000016                   : gpio.obj (.text:GPIOPinTypeI2C)
-                  00003d6c    00000016                   : gpio.obj (.text:GPIOPinTypeI2CSCL)
-                  00003d82    00000016                   : gpio.obj (.text:GPIOPinTypeSSI)
-                  00003d98    00000016                   : gpio.obj (.text:GPIOPinTypeUART)
-                  00003dae    00000002     --HOLE-- [fill = 0]
-                  00003db0    00000014                   : systick.obj (.text:SysTickEnable)
-                  00003dc4    00000014                   : systick.obj (.text:SysTickIntEnable)
-                  00003dd8    00000014                   : uart.obj (.text:UARTEnable)
-                  00003dec    00000012                   : timer.obj (.text:TimerLoadSet)
-                  00003dfe    00000002     --HOLE-- [fill = 0]
-                  00003e00    00000010                   : systick.obj (.text:SysTickPeriodSet)
-                  00003e10    0000000e                   : adc.obj (.text:ADCHardwareOversampleConfigure)
-                  00003e1e    0000000e                   : adc.obj (.text:ADCSequenceDisable)
-                  00003e2c    0000000e                   : adc.obj (.text:ADCSequenceEnable)
-                  00003e3a    0000000e     G8RTOS_CriticalSection.obj (.text)
-                  00003e48    0000000e     driverlib.lib : gpio.obj (.text:GPIOIntDisable)
-                  00003e56    0000000e                   : timer.obj (.text:TimerEnable)
-                  00003e64    0000000e     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
-                  00003e72    0000000c     driverlib.lib : gpio.obj (.text:GPIOIntEnable)
-                  00003e7e    0000000c                   : ssi.obj (.text:SSIDataGet)
-                  00003e8a    0000000c     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init)
-                  00003e96    0000000c     tm4c123gh6pm_startup_ccs.obj (.text)
-                  00003ea2    0000000a     driverlib.lib : adc.obj (.text:ADCIntClear)
-                  00003eac    0000000a                   : i2c.obj (.text:I2CMasterEnable)
-                  00003eb6    0000000a                   : ssi.obj (.text:SSIDataPut)
-                  00003ec0    0000000a                   : ssi.obj (.text:SSIDisable)
-                  00003eca    0000000a                   : ssi.obj (.text:SSIEnable)
-                  00003ed4    0000000a                   : uart.obj (.text:UARTCharGet)
-                  00003ede    0000000a                   : uart.obj (.text:UARTCharPut)
-                  00003ee8    0000000a                   : uart.obj (.text:UARTFIFOEnable)
-                  00003ef2    00000008                   : i2c.obj (.text:I2CMasterBusy)
-                  00003efa    00000008                   : i2c.obj (.text:I2CMasterSlaveAddrSet)
-                  00003f02    00000008                   : ssi.obj (.text:SSIBusy)
-                  00003f0a    00000008                   : timer.obj (.text:TimerIntEnable)
-                  00003f12    00000006                   : gpio.obj (.text:GPIOIntClear)
-                  00003f18    00000006                   : gpio.obj (.text:GPIOPinWrite)
-                  00003f1e    00000006                   : ssi.obj (.text:SSIClockSourceSet)
-                  00003f24    00000006                   : sysctl.obj (.text:SysCtlDelay)
-                  00003f2a    00000004                   : i2c.obj (.text:I2CMasterControl)
-                  00003f2e    00000004                   : i2c.obj (.text:I2CMasterDataGet)
-                  00003f32    00000004                   : i2c.obj (.text:I2CMasterDataPut)
-                  00003f36    00000004                   : timer.obj (.text:TimerIntClear)
-                  00003f3a    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
-                  00003f3e    00000004                                   : exit.c.obj (.text:abort:abort)
+.text      0    0000026c    0000403a     
+                  0000026c    00000790     threads.obj (.text)
+                  000009fc    00000774     G8RTOS_Scheduler.obj (.text)
+                  00001170    00000704     ui.obj (.text)
+                  00001874    000006d0     multimod_ST7789.obj (.text)
+                  00001f44    000004a8     uartstdio.obj (.text)
+                  000023ec    000002e0     multimod_BMI160.obj (.text)
+                  000026cc    0000023c     multimod_i2c.obj (.text)
+                  00002908    000001c8     multimod_dac.obj (.text)
+                  00002ad0    0000018c     multimod_spi.obj (.text)
+                  00002c5c    0000016c     driverlib.lib : gpio.obj (.text:GPIOPadConfigSet)
+                  00002dc8    0000015c     synth.obj (.text)
+                  00002f24    00000148     multimod_PCA9555.obj (.text)
+                  0000306c    00000138     main.obj (.text)
+                  000031a4    00000130     G8RTOS_IPC.obj (.text)
+                  000032d4    00000128     multimod_joystick.obj (.text)
+                  000033fc    00000118     driverlib.lib : sysctl.obj (.text:SysCtlClockGet)
+                  00003514    00000110     multimod_PCA9956B.obj (.text)
+                  00003624    000000f4     driverlib.lib : sysctl.obj (.text:SysCtlClockSet)
+                  00003718    000000cc     multimod_uart.obj (.text)
+                  000037e4    000000b0     G8RTOS_Semaphores.obj (.text)
+                  00003894    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
+                  00003930    00000088     multimod_buttons.obj (.text)
+                  000039b8    0000007a     driverlib.lib : adc.obj (.text:ADCSequenceStepConfigure)
+                  00003a32    0000007a     rtsv7M4_T_le_v4SPD16_eabi.lib : memset_t2.asm.obj (.text)
+                  00003aac    00000068     driverlib.lib : interrupt.obj (.text:IntEnable)
+                  00003b14    00000068     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  00003b7c    00000060     driverlib.lib : timer.obj (.text:TimerConfigure)
+                  00003bdc    00000058                   : gpio.obj (.text:GPIOIntTypeSet)
+                  00003c34    00000050     G8RTOS_SchedulerASM.obj (.text)
+                  00003c84    0000004e     driverlib.lib : adc.obj (.text:ADCSequenceConfigure)
+                  00003cd2    00000002     rtsv7M4_T_le_v4SPD16_eabi.lib : div0.asm.obj (.text)
+                  00003cd4    0000004c     driverlib.lib : gpio.obj (.text:GPIOPinConfigure)
+                  00003d20    0000004c                   : i2c.obj (.text:I2CMasterInitExpClk)
+                  00003d6c    00000046                   : uart.obj (.text:UARTConfigSetExpClk)
+                  00003db2    00000002     --HOLE-- [fill = 0]
+                  00003db4    00000044     rtsv7M4_T_le_v4SPD16_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  00003df8    00000040                                   : u_divt2.asm.obj (.text)
+                  00003e38    0000003c     driverlib.lib : ssi.obj (.text:SSIConfigSetExpClk)
+                  00003e74    00000038                   : sysctl.obj (.text:SysCtlPeripheralPresent)
+                  00003eac    00000038                   : sysctl.obj (.text:SysCtlPeripheralReady)
+                  00003ee4    00000034                   : interrupt.obj (.text:IntRegister)
+                  00003f18    00000034                   : sysctl.obj (.text:SysCtlPeripheralEnable)
+                  00003f4c    00000034     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  00003f80    0000002e     driverlib.lib : adc.obj (.text:ADCIntStatus)
+                  00003fae    0000002c                   : gpio.obj (.text:GPIODirModeSet)
+                  00003fda    00000002     --HOLE-- [fill = 0]
+                  00003fdc    00000024                   : interrupt.obj (.text:IntPrioritySet)
+                  00004000    00000020                   : uart.obj (.text:UARTDisable)
+                  00004020    0000001e                   : adc.obj (.text:ADCSequenceDataGet)
+                  0000403e    00000002     --HOLE-- [fill = 0]
+                  00004040    0000001c                   : systick.obj (.text:SysTickIntRegister)
+                  0000405c    0000001a                   : gpio.obj (.text:GPIOPinTypeGPIOOutput)
+                  00004076    00000018                   : adc.obj (.text:ADCProcessorTrigger)
+                  0000408e    00000016                   : gpio.obj (.text:GPIOPinTypeADC)
+                  000040a4    00000016                   : gpio.obj (.text:GPIOPinTypeGPIOInput)
+                  000040ba    00000016                   : gpio.obj (.text:GPIOPinTypeI2C)
+                  000040d0    00000016                   : gpio.obj (.text:GPIOPinTypeI2CSCL)
+                  000040e6    00000016                   : gpio.obj (.text:GPIOPinTypeSSI)
+                  000040fc    00000016                   : gpio.obj (.text:GPIOPinTypeUART)
+                  00004112    00000002     --HOLE-- [fill = 0]
+                  00004114    00000014                   : systick.obj (.text:SysTickEnable)
+                  00004128    00000014                   : systick.obj (.text:SysTickIntEnable)
+                  0000413c    00000014                   : uart.obj (.text:UARTEnable)
+                  00004150    00000012                   : timer.obj (.text:TimerLoadSet)
+                  00004162    00000002     --HOLE-- [fill = 0]
+                  00004164    00000010                   : systick.obj (.text:SysTickPeriodSet)
+                  00004174    0000000e                   : adc.obj (.text:ADCHardwareOversampleConfigure)
+                  00004182    0000000e                   : adc.obj (.text:ADCSequenceDisable)
+                  00004190    0000000e                   : adc.obj (.text:ADCSequenceEnable)
+                  0000419e    0000000e     G8RTOS_CriticalSection.obj (.text)
+                  000041ac    0000000e     driverlib.lib : gpio.obj (.text:GPIOIntDisable)
+                  000041ba    0000000e                   : timer.obj (.text:TimerEnable)
+                  000041c8    0000000e     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  000041d6    0000000c     driverlib.lib : gpio.obj (.text:GPIOIntEnable)
+                  000041e2    0000000c                   : ssi.obj (.text:SSIDataGet)
+                  000041ee    0000000c     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init)
+                  000041fa    0000000c     tm4c123gh6pm_startup_ccs.obj (.text)
+                  00004206    0000000a     driverlib.lib : adc.obj (.text:ADCIntClear)
+                  00004210    0000000a                   : i2c.obj (.text:I2CMasterEnable)
+                  0000421a    0000000a                   : ssi.obj (.text:SSIDataPut)
+                  00004224    0000000a                   : ssi.obj (.text:SSIDisable)
+                  0000422e    0000000a                   : ssi.obj (.text:SSIEnable)
+                  00004238    0000000a                   : uart.obj (.text:UARTCharGet)
+                  00004242    0000000a                   : uart.obj (.text:UARTCharPut)
+                  0000424c    0000000a                   : uart.obj (.text:UARTFIFOEnable)
+                  00004256    00000008                   : i2c.obj (.text:I2CMasterBusy)
+                  0000425e    00000008                   : i2c.obj (.text:I2CMasterSlaveAddrSet)
+                  00004266    00000008                   : ssi.obj (.text:SSIBusy)
+                  0000426e    00000008                   : timer.obj (.text:TimerIntEnable)
+                  00004276    00000006                   : gpio.obj (.text:GPIOIntClear)
+                  0000427c    00000006                   : gpio.obj (.text:GPIOPinWrite)
+                  00004282    00000006                   : ssi.obj (.text:SSIClockSourceSet)
+                  00004288    00000006                   : sysctl.obj (.text:SysCtlDelay)
+                  0000428e    00000004                   : i2c.obj (.text:I2CMasterControl)
+                  00004292    00000004                   : i2c.obj (.text:I2CMasterDataGet)
+                  00004296    00000004                   : i2c.obj (.text:I2CMasterDataPut)
+                  0000429a    00000004                   : timer.obj (.text:TimerIntClear)
+                  0000429e    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : pre_init.c.obj (.text:_system_pre_init)
+                  000042a2    00000004                                   : exit.c.obj (.text:abort:abort)
 
-.const     0    00003f44    000004fd     
-                  00003f44    00000200     synth.obj (.const:sineTable)
-                  00004144    000000c3     ui.obj (.const:font3x5)
-                  00004207    00000001     --HOLE-- [fill = 0]
-                  00004208    0000009c     driverlib.lib : interrupt.obj (.const:g_pui32Regs)
-                  000042a4    00000090                   : gpio.obj (.const:g_pui32GPIOBaseAddrs)
-                  00004334    0000006c                   : sysctl.obj (.const:g_pui32Xtals)
-                  000043a0    0000002c     ui.obj (.const:.string)
-                  000043cc    00000018     ui.obj (.const:trackNames)
-                  000043e4    00000014     driverlib.lib : interrupt.obj (.const:g_pui32EnRegs)
-                  000043f8    00000012     uartstdio.obj (.const:.string)
-                  0000440a    00000002     --HOLE-- [fill = 0]
-                  0000440c    0000000c     uartstdio.obj (.const:g_ui32UARTBase)
-                  00004418    0000000c     uartstdio.obj (.const:g_ui32UARTPeriph)
-                  00004424    00000008     threads.obj (.const:demoAccent)
-                  0000442c    00000008     threads.obj (.const:demoKick)
-                  00004434    00000004     uartstdio.obj (.const)
-                  00004438    00000003     multimod_PCA9555.obj (.const:.string:$P$T0$1)
-                  0000443b    00000003     multimod_PCA9555.obj (.const:.string:$P$T1$2)
-                  0000443e    00000003     multimod_PCA9555.obj (.const:.string:$P$T2$3)
+.const     0    000042a8    000004fd     
+                  000042a8    00000200     synth.obj (.const:sineTable)
+                  000044a8    000000c3     ui.obj (.const:font3x5)
+                  0000456b    00000001     --HOLE-- [fill = 0]
+                  0000456c    0000009c     driverlib.lib : interrupt.obj (.const:g_pui32Regs)
+                  00004608    00000090                   : gpio.obj (.const:g_pui32GPIOBaseAddrs)
+                  00004698    0000006c                   : sysctl.obj (.const:g_pui32Xtals)
+                  00004704    0000002c     ui.obj (.const:.string)
+                  00004730    00000018     ui.obj (.const:trackNames)
+                  00004748    00000014     driverlib.lib : interrupt.obj (.const:g_pui32EnRegs)
+                  0000475c    00000012     uartstdio.obj (.const:.string)
+                  0000476e    00000002     --HOLE-- [fill = 0]
+                  00004770    0000000c     uartstdio.obj (.const:g_ui32UARTBase)
+                  0000477c    0000000c     uartstdio.obj (.const:g_ui32UARTPeriph)
+                  00004788    00000008     threads.obj (.const:demoAccent)
+                  00004790    00000008     threads.obj (.const:demoKick)
+                  00004798    00000004     uartstdio.obj (.const)
+                  0000479c    00000003     multimod_PCA9555.obj (.const:.string:$P$T0$1)
+                  0000479f    00000003     multimod_PCA9555.obj (.const:.string:$P$T1$2)
+                  000047a2    00000003     multimod_PCA9555.obj (.const:.string:$P$T2$3)
 
-.cinit     0    00004448    00000040     
-                  00004448    0000000c     (__TI_handler_table)
-                  00004454    0000000b     (.cinit..data.load) [load image, compression = lzss]
-                  0000445f    00000001     --HOLE-- [fill = 0]
-                  00004460    00000008     (.cinit..bss.load) [load image, compression = zero_init]
-                  00004468    00000008     (.cinit..vtable.load) [load image, compression = zero_init]
-                  00004470    00000018     (__TI_cinit_table)
+.cinit     0    000047a8    00000048     
+                  000047a8    0000000f     (.cinit..data.load) [load image, compression = lzss]
+                  000047b7    00000001     --HOLE-- [fill = 0]
+                  000047b8    0000000c     (__TI_handler_table)
+                  000047c4    00000004     --HOLE-- [fill = 0]
+                  000047c8    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  000047d0    00000008     (.cinit..vtable.load) [load image, compression = zero_init]
+                  000047d8    00000018     (__TI_cinit_table)
 
 .init_array 
 *          0    00000000    00000000     UNINITIALIZED
@@ -197,10 +198,11 @@ section   page    origin      length       input sections
                   20006868    00000004     (.common:sem_UART)
                   2000686c    00000004     (.common:sleepHead)
 
-.data      0    20006a70    0000000d     UNINITIALIZED
-                  20006a70    00000007     threads.obj (.data)
-                  20006a77    00000001     ui.obj (.data)
-                  20006a78    00000005     uartstdio.obj (.data)
+.data      0    20006a70    00000011     UNINITIALIZED
+                  20006a70    00000009     threads.obj (.data)
+                  20006a79    00000001     ui.obj (.data)
+                  20006a7a    00000002     --HOLE--
+                  20006a7c    00000005     uartstdio.obj (.data)
 
 .stack     0    20006870    00000200     UNINITIALIZED
                   20006870    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
@@ -214,18 +216,18 @@ MODULE SUMMARY
        Module                         code    ro data   rw data
        ------                         ----    -------   -------
     .\
-       threads.obj                    1272    16        299    
+       threads.obj                    1936    16        301    
        uartstdio.obj                  1192    46        5      
        tm4c123gh6pm_startup_ccs.obj   12      620       0      
-       main.obj                       276     0         24     
+       main.obj                       312     0         24     
     +--+------------------------------+-------+---------+---------+
-       Total:                         2752    682       328    
+       Total:                         3452    682       330    
                                                                
     .\G8-808\src\
-       ui.obj                         1628    263       1      
+       ui.obj                         1796    263       1      
        synth.obj                      348     512       168    
     +--+------------------------------+-------+---------+---------+
-       Total:                         1976    775       169    
+       Total:                         2144    775       169    
                                                                
     .\G8RTOS\src\
        G8RTOS_Scheduler.obj           1908    0         25296  
@@ -279,22 +281,22 @@ MODULE SUMMARY
        Total:                         602     0         0      
                                                                
        Stack:                         0       0         512    
-       Linker Generated:              0       63        0      
+       Linker Generated:              0       67        0      
     +--+------------------------------+-------+---------+---------+
-       Grand Total:                   15564   1957      27261  
+       Grand Total:                   16432   1961      27263  
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 00004470 records: 3, size/record: 8, table size: 24
-	.data: load addr=00004454, load size=0000000b bytes, run addr=20006a70, run size=0000000d bytes, compression=lzss
-	.bss: load addr=00004460, load size=00000008 bytes, run addr=2000026c, run size=00006604 bytes, compression=zero_init
-	.vtable: load addr=00004468, load size=00000008 bytes, run addr=20000000, run size=0000026c bytes, compression=zero_init
+__TI_cinit_table @ 000047d8 records: 3, size/record: 8, table size: 24
+	.data: load addr=000047a8, load size=0000000f bytes, run addr=20006a70, run size=00000011 bytes, compression=lzss
+	.bss: load addr=000047c8, load size=00000008 bytes, run addr=2000026c, run size=00006604 bytes, compression=zero_init
+	.vtable: load addr=000047d0, load size=00000008 bytes, run addr=20000000, run size=0000026c bytes, compression=zero_init
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 00004448 records: 3, size/record: 4, table size: 12
+__TI_handler_table @ 000047b8 records: 3, size/record: 4, table size: 12
 	index: 0, handler: __TI_zero_init
 	index: 1, handler: __TI_decompress_lzss
 	index: 2, handler: __TI_decompress_none
@@ -304,237 +306,240 @@ GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name
 
 address   name                          
 -------   ----                          
-00003e11  ADCHardwareOversampleConfigure
-00003ea3  ADCIntClear                   
-00003c1d  ADCIntStatus                  
-00003d13  ADCProcessorTrigger           
-00003921  ADCSequenceConfigure          
-00003cbd  ADCSequenceDataGet            
-00003e1f  ADCSequenceDisable            
-00003e2d  ADCSequenceEnable             
-00003655  ADCSequenceStepConfigure      
-0000219d  BMI160_AccelXGetResult        
-0000234d  BMI160_AccelXYZGetResult      
-000021cd  BMI160_AccelYGetResult        
-000021fd  BMI160_AccelZGetResult        
-0000237f  BMI160_GetDataStatus          
-0000222d  BMI160_GyroXGetResult         
-0000236b  BMI160_GyroXYZGetResult       
-0000225d  BMI160_GyroYGetResult         
-0000228d  BMI160_GyroZGetResult         
-000020ad  BMI160_Init                   
-000022bd  BMI160_MagXGetResult          
-00002375  BMI160_MagXYZGetResult        
-000022ed  BMI160_MagYGetResult          
-0000231d  BMI160_MagZGetResult          
-00002175  BMI160_MultiReadRegister      
-0000214f  BMI160_ReadRegister           
-00002127  BMI160_WriteRegister          
-00001b4b  Button_Handler                
-00003f3f  C$$EXIT                       
+00004175  ADCHardwareOversampleConfigure
+00004207  ADCIntClear                   
+00003f81  ADCIntStatus                  
+00004077  ADCProcessorTrigger           
+00003c85  ADCSequenceConfigure          
+00004021  ADCSequenceDataGet            
+00004183  ADCSequenceDisable            
+00004191  ADCSequenceEnable             
+000039b9  ADCSequenceStepConfigure      
+000024dd  BMI160_AccelXGetResult        
+0000268d  BMI160_AccelXYZGetResult      
+0000250d  BMI160_AccelYGetResult        
+0000253d  BMI160_AccelZGetResult        
+000026bf  BMI160_GetDataStatus          
+0000256d  BMI160_GyroXGetResult         
+000026ab  BMI160_GyroXYZGetResult       
+0000259d  BMI160_GyroYGetResult         
+000025cd  BMI160_GyroZGetResult         
+000023ed  BMI160_Init                   
+000025fd  BMI160_MagXGetResult          
+000026b5  BMI160_MagXYZGetResult        
+0000262d  BMI160_MagYGetResult          
+0000265d  BMI160_MagZGetResult          
+000024b5  BMI160_MultiReadRegister      
+0000248f  BMI160_ReadRegister           
+00002467  BMI160_WriteRegister          
+00000949  Button_Handler                
+000042a3  C$$EXIT                       
 20006848  CurrentlyRunningThread        
-00003e43  EndCriticalSection            
-000005a1  G8RTOS_AddThread              
-000006c9  G8RTOS_Add_APeriodicEvent     
-0000074d  G8RTOS_Add_PeriodicEvent      
-000009a9  G8RTOS_GetNumberOfThreads     
-000009a1  G8RTOS_GetThreadID            
-000003fd  G8RTOS_Init                   
-00002d2d  G8RTOS_InitFIFO               
-00003481  G8RTOS_InitSemaphore          
-000008cb  G8RTOS_KillSelf               
-000007e9  G8RTOS_KillThread             
-00000451  G8RTOS_Launch                 
-00002d73  G8RTOS_ReadFIFO               
-0000047b  G8RTOS_Scheduler              
-000034e1  G8RTOS_SignalSemaphore        
-000038d5  G8RTOS_Start                  
-0000349f  G8RTOS_WaitSemaphore          
-00002ddf  G8RTOS_WriteFIFO              
-00003c4b  GPIODirModeSet                
-00003f13  GPIOIntClear                  
-00003e49  GPIOIntDisable                
-00003e73  GPIOIntEnable                 
-00003879  GPIOIntTypeSet                
-0000291d  GPIOPadConfigSet              
-00003971  GPIOPinConfigure              
-00003d2b  GPIOPinTypeADC                
-00003d41  GPIOPinTypeGPIOInput          
-00003cf9  GPIOPinTypeGPIOOutput         
-00003d57  GPIOPinTypeI2C                
-00003d6d  GPIOPinTypeI2CSCL             
-00003d83  GPIOPinTypeSSI                
-00003d99  GPIOPinTypeUART               
-00003f19  GPIOPinWrite                  
-00003ef3  I2CMasterBusy                 
-00003f2b  I2CMasterControl              
-00003f2f  I2CMasterDataGet              
-00003f33  I2CMasterDataPut              
-00003ead  I2CMasterEnable               
-000039bd  I2CMasterInitExpClk           
-00003efb  I2CMasterSlaveAddrSet         
-0000238d  I2C_Init                      
-00002511  I2C_ReadMultiple              
-0000244d  I2C_ReadSingle                
-0000247d  I2C_WriteMultiple             
-00002417  I2C_WriteSingle               
+00000791  Cursor_Thread                 
+000041a7  EndCriticalSection            
+00000d31  G8RTOS_AddThread              
+00000e59  G8RTOS_Add_APeriodicEvent     
+00000edd  G8RTOS_Add_PeriodicEvent      
+00001139  G8RTOS_GetNumberOfThreads     
+00001131  G8RTOS_GetThreadID            
+00000b8d  G8RTOS_Init                   
+000031a5  G8RTOS_InitFIFO               
+000037e5  G8RTOS_InitSemaphore          
+0000105b  G8RTOS_KillSelf               
+00000f79  G8RTOS_KillThread             
+00000be1  G8RTOS_Launch                 
+000031eb  G8RTOS_ReadFIFO               
+00000c0b  G8RTOS_Scheduler              
+00003845  G8RTOS_SignalSemaphore        
+00003c39  G8RTOS_Start                  
+00003803  G8RTOS_WaitSemaphore          
+00003257  G8RTOS_WriteFIFO              
+00003faf  GPIODirModeSet                
+00004277  GPIOIntClear                  
+000041ad  GPIOIntDisable                
+000041d7  GPIOIntEnable                 
+00003bdd  GPIOIntTypeSet                
+00002c5d  GPIOPadConfigSet              
+00003cd5  GPIOPinConfigure              
+0000408f  GPIOPinTypeADC                
+000040a5  GPIOPinTypeGPIOInput          
+0000405d  GPIOPinTypeGPIOOutput         
+000040bb  GPIOPinTypeI2C                
+000040d1  GPIOPinTypeI2CSCL             
+000040e7  GPIOPinTypeSSI                
+000040fd  GPIOPinTypeUART               
+0000427d  GPIOPinWrite                  
+00004257  I2CMasterBusy                 
+0000428f  I2CMasterControl              
+00004293  I2CMasterDataGet              
+00004297  I2CMasterDataPut              
+00004211  I2CMasterEnable               
+00003d21  I2CMasterInitExpClk           
+0000425f  I2CMasterSlaveAddrSet         
+000026cd  I2C_Init                      
+00002851  I2C_ReadMultiple              
+0000278d  I2C_ReadSingle                
+000027bd  I2C_WriteMultiple             
+00002757  I2C_WriteSingle               
 2000684c  IBit_State                    
 20006850  Ibit_State                    
-00001795  Idle_Thread                   
-00003749  IntEnable                     
-00003c79  IntPrioritySet                
-00003b81  IntRegister                   
-00002f19  JOYSTICK_GETXY                
-00002e5d  JOYSTICK_Init                 
-00002ef1  JOYSTICK_IntEnable            
-00001797  Mix_Thread                    
-00003619  MultimodButtons_Get           
-000035cd  MultimodButtons_Init          
-000025c9  MultimodDAC_Init              
-000026f9  MultimodDAC_Read              
-000026a5  MultimodDAC_Write             
-00002be5  PCA9555_GetInput              
-00002ce3  PCA9555_ReadReg               
-00002c9f  PCA9555_SetOutput             
-00002c17  PCA9555_SetPinDir             
-00002c5b  PCA9555_SetPinPol             
-000032a9  PCA9956b_Clear                
-000031b1  PCA9956b_Init                 
-00003285  PCA9956b_SetLED               
-0000325d  PCA9956b_WriteRegister        
-000038f7  PendSV_Handler                
-00001a45  Read_Buttons                  
-00003e97  ResetISR                      
-00002791  SPI_Init                      
-0000289f  SPI_ReadMultiple              
-00002817  SPI_ReadSingle                
-0000283f  SPI_WriteMultiple             
-000027f9  SPI_WriteSingle               
-00003f03  SSIBusy                       
-00003f1f  SSIClockSourceSet             
-00003ad5  SSIConfigSetExpClk            
-00003e7f  SSIDataGet                    
-00003eb7  SSIDataPut                    
-00003ec1  SSIDisable                    
-00003ecb  SSIEnable                     
-000009ef  ST7789_Deselect               
-00000bb3  ST7789_DrawHLine              
-00000f5f  ST7789_DrawLine               
-00000eef  ST7789_DrawPixel              
-0000102f  ST7789_DrawRectangle          
-00000b1d  ST7789_DrawVLine              
-00000f43  ST7789_Fill                   
-00000e03  ST7789_Init                   
-00000c65  ST7789_Line                   
-00000a45  ST7789_ReadRegister           
-000009e1  ST7789_Select                 
-00000a0b  ST7789_SetCommand             
-000009fd  ST7789_SetData                
-00000a53  ST7789_SetWindow              
-00000a19  ST7789_WriteCommand           
-00000a33  ST7789_WriteData              
-00001b65  Sample_Handler                
-00003e3b  StartCriticalSection          
-00002a89  Synth_Init                    
-00002b91  Synth_Next                    
-00002ac1  Synth_Trigger                 
-00002f85  SysCtlClockGet                
-000032c1  SysCtlClockSet                
-00003f25  SysCtlDelay                   
-00003bb5  SysCtlPeripheralEnable        
-00003b11  SysCtlPeripheralPresent       
-00003b49  SysCtlPeripheralReady         
-00003db1  SysTickEnable                 
-00003dc5  SysTickIntEnable              
-00003cdd  SysTickIntRegister            
-00003e01  SysTickPeriodSet              
-00000363  SysTick_Handler               
+000002f5  Idle_Thread                   
+00003aad  IntEnable                     
+00003fdd  IntPrioritySet                
+00003ee5  IntRegister                   
+00003391  JOYSTICK_GETXY                
+000032d5  JOYSTICK_Init                 
+00003369  JOYSTICK_IntEnable            
+000002f7  Mix_Thread                    
+0000397d  MultimodButtons_Get           
+00003931  MultimodButtons_Init          
+00002909  MultimodDAC_Init              
+00002a39  MultimodDAC_Read              
+000029e5  MultimodDAC_Write             
+00002f25  PCA9555_GetInput              
+00003023  PCA9555_ReadReg               
+00002fdf  PCA9555_SetOutput             
+00002f57  PCA9555_SetPinDir             
+00002f9b  PCA9555_SetPinPol             
+0000360d  PCA9956b_Clear                
+00003515  PCA9956b_Init                 
+000035e9  PCA9956b_SetLED               
+000035c1  PCA9956b_WriteRegister        
+00003c5b  PendSV_Handler                
+0000066d  Read_Buttons                  
+000041fb  ResetISR                      
+00002ad1  SPI_Init                      
+00002bdf  SPI_ReadMultiple              
+00002b57  SPI_ReadSingle                
+00002b7f  SPI_WriteMultiple             
+00002b39  SPI_WriteSingle               
+00004267  SSIBusy                       
+00004283  SSIClockSourceSet             
+00003e39  SSIConfigSetExpClk            
+000041e3  SSIDataGet                    
+0000421b  SSIDataPut                    
+00004225  SSIDisable                    
+0000422f  SSIEnable                     
+00001883  ST7789_Deselect               
+00001a47  ST7789_DrawHLine              
+00001df3  ST7789_DrawLine               
+00001d83  ST7789_DrawPixel              
+00001ec3  ST7789_DrawRectangle          
+000019b1  ST7789_DrawVLine              
+00001dd7  ST7789_Fill                   
+00001c97  ST7789_Init                   
+00001af9  ST7789_Line                   
+000018d9  ST7789_ReadRegister           
+00001875  ST7789_Select                 
+0000189f  ST7789_SetCommand             
+00001891  ST7789_SetData                
+000018e7  ST7789_SetWindow              
+000018ad  ST7789_WriteCommand           
+000018c7  ST7789_WriteData              
+0000096d  Sample_Handler                
+0000419f  StartCriticalSection          
+00002dc9  Synth_Init                    
+00002ed1  Synth_Next                    
+00002e01  Synth_Trigger                 
+000033fd  SysCtlClockGet                
+00003625  SysCtlClockSet                
+00004289  SysCtlDelay                   
+00003f19  SysCtlPeripheralEnable        
+00003e75  SysCtlPeripheralPresent       
+00003ead  SysCtlPeripheralReady         
+00004115  SysTickEnable                 
+00004129  SysTickIntEnable              
+00004041  SysTickIntRegister            
+00004165  SysTickPeriodSet              
+00000af3  SysTick_Handler               
 20006854  SystemTime                    
-00003819  TimerConfigure                
-00003e57  TimerEnable                   
-00003f37  TimerIntClear                 
-00003f0b  TimerIntEnable                
-00003ded  TimerLoadSet                  
-00003ed5  UARTCharGet                   
-00003edf  UARTCharPut                   
-00003a09  UARTConfigSetExpClk           
-00003c9d  UARTDisable                   
-00003dd9  UARTEnable                    
-00003ee9  UARTFIFOEnable                
-00001c05  UARTStdioConfig               
-00003405  UART_BeagleBone_Init          
-000033b5  UART_Init                     
-00001d55  UARTgetc                      
-00001c9b  UARTgets                      
-00002077  UARTprintf                    
-00001d7d  UARTvprintf                   
-00001c4b  UARTwrite                     
-000013af  UI_DrawCell                   
-00001489  UI_DrawPlayhead               
-00001577  UI_DrawScreen                 
-000014f9  UI_DrawStatus                 
-00001425  UI_DrawTrack                  
-000012dd  UI_Number                     
-00001125  UI_Rect                       
-000011e7  UI_Text                       
-00001905  UI_Thread                     
+00003b7d  TimerConfigure                
+000041bb  TimerEnable                   
+0000429b  TimerIntClear                 
+0000426f  TimerIntEnable                
+00004151  TimerLoadSet                  
+00004239  UARTCharGet                   
+00004243  UARTCharPut                   
+00003d6d  UARTConfigSetExpClk           
+00004001  UARTDisable                   
+0000413d  UARTEnable                    
+0000424d  UARTFIFOEnable                
+00001f45  UARTStdioConfig               
+00003769  UART_BeagleBone_Init          
+00003719  UART_Init                     
+00002095  UARTgetc                      
+00001fdb  UARTgets                      
+000023b7  UARTprintf                    
+000020bd  UARTvprintf                   
+00001f8b  UARTwrite                     
+0000146f  UI_DrawCell                   
+00001637  UI_DrawCursor                 
+00001549  UI_DrawPlayhead               
+000016df  UI_DrawScreen                 
+000015b9  UI_DrawStatus                 
+000014e5  UI_DrawTrack                  
+0000139d  UI_Number                     
+000011e5  UI_Rect                       
+000012a7  UI_Text                       
+00000485  UI_Thread                     
+0000092d  Update_Cursor                 
 20006a70  __STACK_END                   
 00000200  __STACK_SIZE                  
 20006a70  __STACK_TOP                   
-00004470  __TI_CINIT_Base               
-00004488  __TI_CINIT_Limit              
-00004448  __TI_Handler_Table_Base       
-00004454  __TI_Handler_Table_Limit      
-00003a51  __TI_auto_init_nobinit_nopinit
-000037b1  __TI_decompress_lzss          
-00003e65  __TI_decompress_none          
+000047d8  __TI_CINIT_Base               
+000047f0  __TI_CINIT_Limit              
+000047b8  __TI_Handler_Table_Base       
+000047c4  __TI_Handler_Table_Limit      
+00003db5  __TI_auto_init_nobinit_nopinit
+00003b15  __TI_decompress_lzss          
+000041c9  __TI_decompress_none          
 ffffffff  __TI_pprof_out_hndl           
 ffffffff  __TI_prof_data_size           
 ffffffff  __TI_prof_data_start          
 00000000  __TI_static_base__            
-00003e8b  __TI_zero_init                
-0000396f  __aeabi_idiv0                 
-0000396f  __aeabi_ldiv0                 
-000036cf  __aeabi_memclr                
-000036cf  __aeabi_memclr4               
-000036cf  __aeabi_memclr8               
-00003531  __aeabi_memcpy                
-00003531  __aeabi_memcpy4               
-00003531  __aeabi_memcpy8               
-000036d1  __aeabi_memset                
-000036d1  __aeabi_memset4               
-000036d1  __aeabi_memset8               
-00003a95  __aeabi_uidiv                 
-00003a95  __aeabi_uidivmod              
+000041ef  __TI_zero_init                
+00003cd3  __aeabi_idiv0                 
+00003cd3  __aeabi_ldiv0                 
+00003a33  __aeabi_memclr                
+00003a33  __aeabi_memclr4               
+00003a33  __aeabi_memclr8               
+00003895  __aeabi_memcpy                
+00003895  __aeabi_memcpy4               
+00003895  __aeabi_memcpy8               
+00003a35  __aeabi_memset                
+00003a35  __aeabi_memset4               
+00003a35  __aeabi_memset8               
+00003df9  __aeabi_uidiv                 
+00003df9  __aeabi_uidivmod              
 ffffffff  __binit__                     
 ffffffff  __c_args__                    
 UNDEFED   __mpu_init                    
 20006870  __stack                       
 20000000  __start___llvm_prf_cnts       
 20000000  __stop___llvm_prf_cnts        
-00003be9  _c_int00_noargs               
+00003f4d  _c_int00_noargs               
 UNDEFED   _system_post_cinit            
-00003f3b  _system_pre_init              
-00003f3f  abort                         
-000008dd  addSleepingThread             
+0000429f  _system_pre_init              
+000042a3  abort                         
+0000106d  addSleepingThread             
 ffffffff  binit                         
-00000de5  delay_ms                      
+00001c79  delay_ms                      
 20000000  g_pfnRAMVectors               
 00000000  g_pfnVectors                  
-000030bd  main                          
-00003531  memcpy                        
-000036d7  memset                        
+0000308d  main                          
+00003895  memcpy                        
+00003a3b  memset                        
 2000681c  pattern                       
-00000925  removeSleepingThread          
+000010b5  removeSleepingThread          
 20006858  sem_Buttons                   
 2000685c  sem_I2CA                      
 20006860  sem_Mix                       
 20006864  sem_SPIA                      
 20006868  sem_UART                      
 20006834  seq                           
-0000170d  seq_init                      
-00000297  setInitialStack               
-0000096d  sleep                         
+0000026d  seq_init                      
+00000a27  setInitialStack               
+000010fd  sleep                         
 2000686c  sleepHead                     
 20006a70  underruns                     
 
@@ -546,209 +551,212 @@ address   name
 00000000  __TI_static_base__            
 00000000  g_pfnVectors                  
 00000200  __STACK_SIZE                  
-00000297  setInitialStack               
-00000363  SysTick_Handler               
-000003fd  G8RTOS_Init                   
-00000451  G8RTOS_Launch                 
-0000047b  G8RTOS_Scheduler              
-000005a1  G8RTOS_AddThread              
-000006c9  G8RTOS_Add_APeriodicEvent     
-0000074d  G8RTOS_Add_PeriodicEvent      
-000007e9  G8RTOS_KillThread             
-000008cb  G8RTOS_KillSelf               
-000008dd  addSleepingThread             
-00000925  removeSleepingThread          
-0000096d  sleep                         
-000009a1  G8RTOS_GetThreadID            
-000009a9  G8RTOS_GetNumberOfThreads     
-000009e1  ST7789_Select                 
-000009ef  ST7789_Deselect               
-000009fd  ST7789_SetData                
-00000a0b  ST7789_SetCommand             
-00000a19  ST7789_WriteCommand           
-00000a33  ST7789_WriteData              
-00000a45  ST7789_ReadRegister           
-00000a53  ST7789_SetWindow              
-00000b1d  ST7789_DrawVLine              
-00000bb3  ST7789_DrawHLine              
-00000c65  ST7789_Line                   
-00000de5  delay_ms                      
-00000e03  ST7789_Init                   
-00000eef  ST7789_DrawPixel              
-00000f43  ST7789_Fill                   
-00000f5f  ST7789_DrawLine               
-0000102f  ST7789_DrawRectangle          
-00001125  UI_Rect                       
-000011e7  UI_Text                       
-000012dd  UI_Number                     
-000013af  UI_DrawCell                   
-00001425  UI_DrawTrack                  
-00001489  UI_DrawPlayhead               
-000014f9  UI_DrawStatus                 
-00001577  UI_DrawScreen                 
-0000170d  seq_init                      
-00001795  Idle_Thread                   
-00001797  Mix_Thread                    
-00001905  UI_Thread                     
-00001a45  Read_Buttons                  
-00001b4b  Button_Handler                
-00001b65  Sample_Handler                
-00001c05  UARTStdioConfig               
-00001c4b  UARTwrite                     
-00001c9b  UARTgets                      
-00001d55  UARTgetc                      
-00001d7d  UARTvprintf                   
-00002077  UARTprintf                    
-000020ad  BMI160_Init                   
-00002127  BMI160_WriteRegister          
-0000214f  BMI160_ReadRegister           
-00002175  BMI160_MultiReadRegister      
-0000219d  BMI160_AccelXGetResult        
-000021cd  BMI160_AccelYGetResult        
-000021fd  BMI160_AccelZGetResult        
-0000222d  BMI160_GyroXGetResult         
-0000225d  BMI160_GyroYGetResult         
-0000228d  BMI160_GyroZGetResult         
-000022bd  BMI160_MagXGetResult          
-000022ed  BMI160_MagYGetResult          
-0000231d  BMI160_MagZGetResult          
-0000234d  BMI160_AccelXYZGetResult      
-0000236b  BMI160_GyroXYZGetResult       
-00002375  BMI160_MagXYZGetResult        
-0000237f  BMI160_GetDataStatus          
-0000238d  I2C_Init                      
-00002417  I2C_WriteSingle               
-0000244d  I2C_ReadSingle                
-0000247d  I2C_WriteMultiple             
-00002511  I2C_ReadMultiple              
-000025c9  MultimodDAC_Init              
-000026a5  MultimodDAC_Write             
-000026f9  MultimodDAC_Read              
-00002791  SPI_Init                      
-000027f9  SPI_WriteSingle               
-00002817  SPI_ReadSingle                
-0000283f  SPI_WriteMultiple             
-0000289f  SPI_ReadMultiple              
-0000291d  GPIOPadConfigSet              
-00002a89  Synth_Init                    
-00002ac1  Synth_Trigger                 
-00002b91  Synth_Next                    
-00002be5  PCA9555_GetInput              
-00002c17  PCA9555_SetPinDir             
-00002c5b  PCA9555_SetPinPol             
-00002c9f  PCA9555_SetOutput             
-00002ce3  PCA9555_ReadReg               
-00002d2d  G8RTOS_InitFIFO               
-00002d73  G8RTOS_ReadFIFO               
-00002ddf  G8RTOS_WriteFIFO              
-00002e5d  JOYSTICK_Init                 
-00002ef1  JOYSTICK_IntEnable            
-00002f19  JOYSTICK_GETXY                
-00002f85  SysCtlClockGet                
-000030bd  main                          
-000031b1  PCA9956b_Init                 
-0000325d  PCA9956b_WriteRegister        
-00003285  PCA9956b_SetLED               
-000032a9  PCA9956b_Clear                
-000032c1  SysCtlClockSet                
-000033b5  UART_Init                     
-00003405  UART_BeagleBone_Init          
-00003481  G8RTOS_InitSemaphore          
-0000349f  G8RTOS_WaitSemaphore          
-000034e1  G8RTOS_SignalSemaphore        
-00003531  __aeabi_memcpy                
-00003531  __aeabi_memcpy4               
-00003531  __aeabi_memcpy8               
-00003531  memcpy                        
-000035cd  MultimodButtons_Init          
-00003619  MultimodButtons_Get           
-00003655  ADCSequenceStepConfigure      
-000036cf  __aeabi_memclr                
-000036cf  __aeabi_memclr4               
-000036cf  __aeabi_memclr8               
-000036d1  __aeabi_memset                
-000036d1  __aeabi_memset4               
-000036d1  __aeabi_memset8               
-000036d7  memset                        
-00003749  IntEnable                     
-000037b1  __TI_decompress_lzss          
-00003819  TimerConfigure                
-00003879  GPIOIntTypeSet                
-000038d5  G8RTOS_Start                  
-000038f7  PendSV_Handler                
-00003921  ADCSequenceConfigure          
-0000396f  __aeabi_idiv0                 
-0000396f  __aeabi_ldiv0                 
-00003971  GPIOPinConfigure              
-000039bd  I2CMasterInitExpClk           
-00003a09  UARTConfigSetExpClk           
-00003a51  __TI_auto_init_nobinit_nopinit
-00003a95  __aeabi_uidiv                 
-00003a95  __aeabi_uidivmod              
-00003ad5  SSIConfigSetExpClk            
-00003b11  SysCtlPeripheralPresent       
-00003b49  SysCtlPeripheralReady         
-00003b81  IntRegister                   
-00003bb5  SysCtlPeripheralEnable        
-00003be9  _c_int00_noargs               
-00003c1d  ADCIntStatus                  
-00003c4b  GPIODirModeSet                
-00003c79  IntPrioritySet                
-00003c9d  UARTDisable                   
-00003cbd  ADCSequenceDataGet            
-00003cdd  SysTickIntRegister            
-00003cf9  GPIOPinTypeGPIOOutput         
-00003d13  ADCProcessorTrigger           
-00003d2b  GPIOPinTypeADC                
-00003d41  GPIOPinTypeGPIOInput          
-00003d57  GPIOPinTypeI2C                
-00003d6d  GPIOPinTypeI2CSCL             
-00003d83  GPIOPinTypeSSI                
-00003d99  GPIOPinTypeUART               
-00003db1  SysTickEnable                 
-00003dc5  SysTickIntEnable              
-00003dd9  UARTEnable                    
-00003ded  TimerLoadSet                  
-00003e01  SysTickPeriodSet              
-00003e11  ADCHardwareOversampleConfigure
-00003e1f  ADCSequenceDisable            
-00003e2d  ADCSequenceEnable             
-00003e3b  StartCriticalSection          
-00003e43  EndCriticalSection            
-00003e49  GPIOIntDisable                
-00003e57  TimerEnable                   
-00003e65  __TI_decompress_none          
-00003e73  GPIOIntEnable                 
-00003e7f  SSIDataGet                    
-00003e8b  __TI_zero_init                
-00003e97  ResetISR                      
-00003ea3  ADCIntClear                   
-00003ead  I2CMasterEnable               
-00003eb7  SSIDataPut                    
-00003ec1  SSIDisable                    
-00003ecb  SSIEnable                     
-00003ed5  UARTCharGet                   
-00003edf  UARTCharPut                   
-00003ee9  UARTFIFOEnable                
-00003ef3  I2CMasterBusy                 
-00003efb  I2CMasterSlaveAddrSet         
-00003f03  SSIBusy                       
-00003f0b  TimerIntEnable                
-00003f13  GPIOIntClear                  
-00003f19  GPIOPinWrite                  
-00003f1f  SSIClockSourceSet             
-00003f25  SysCtlDelay                   
-00003f2b  I2CMasterControl              
-00003f2f  I2CMasterDataGet              
-00003f33  I2CMasterDataPut              
-00003f37  TimerIntClear                 
-00003f3b  _system_pre_init              
-00003f3f  C$$EXIT                       
-00003f3f  abort                         
-00004448  __TI_Handler_Table_Base       
-00004454  __TI_Handler_Table_Limit      
-00004470  __TI_CINIT_Base               
-00004488  __TI_CINIT_Limit              
+0000026d  seq_init                      
+000002f5  Idle_Thread                   
+000002f7  Mix_Thread                    
+00000485  UI_Thread                     
+0000066d  Read_Buttons                  
+00000791  Cursor_Thread                 
+0000092d  Update_Cursor                 
+00000949  Button_Handler                
+0000096d  Sample_Handler                
+00000a27  setInitialStack               
+00000af3  SysTick_Handler               
+00000b8d  G8RTOS_Init                   
+00000be1  G8RTOS_Launch                 
+00000c0b  G8RTOS_Scheduler              
+00000d31  G8RTOS_AddThread              
+00000e59  G8RTOS_Add_APeriodicEvent     
+00000edd  G8RTOS_Add_PeriodicEvent      
+00000f79  G8RTOS_KillThread             
+0000105b  G8RTOS_KillSelf               
+0000106d  addSleepingThread             
+000010b5  removeSleepingThread          
+000010fd  sleep                         
+00001131  G8RTOS_GetThreadID            
+00001139  G8RTOS_GetNumberOfThreads     
+000011e5  UI_Rect                       
+000012a7  UI_Text                       
+0000139d  UI_Number                     
+0000146f  UI_DrawCell                   
+000014e5  UI_DrawTrack                  
+00001549  UI_DrawPlayhead               
+000015b9  UI_DrawStatus                 
+00001637  UI_DrawCursor                 
+000016df  UI_DrawScreen                 
+00001875  ST7789_Select                 
+00001883  ST7789_Deselect               
+00001891  ST7789_SetData                
+0000189f  ST7789_SetCommand             
+000018ad  ST7789_WriteCommand           
+000018c7  ST7789_WriteData              
+000018d9  ST7789_ReadRegister           
+000018e7  ST7789_SetWindow              
+000019b1  ST7789_DrawVLine              
+00001a47  ST7789_DrawHLine              
+00001af9  ST7789_Line                   
+00001c79  delay_ms                      
+00001c97  ST7789_Init                   
+00001d83  ST7789_DrawPixel              
+00001dd7  ST7789_Fill                   
+00001df3  ST7789_DrawLine               
+00001ec3  ST7789_DrawRectangle          
+00001f45  UARTStdioConfig               
+00001f8b  UARTwrite                     
+00001fdb  UARTgets                      
+00002095  UARTgetc                      
+000020bd  UARTvprintf                   
+000023b7  UARTprintf                    
+000023ed  BMI160_Init                   
+00002467  BMI160_WriteRegister          
+0000248f  BMI160_ReadRegister           
+000024b5  BMI160_MultiReadRegister      
+000024dd  BMI160_AccelXGetResult        
+0000250d  BMI160_AccelYGetResult        
+0000253d  BMI160_AccelZGetResult        
+0000256d  BMI160_GyroXGetResult         
+0000259d  BMI160_GyroYGetResult         
+000025cd  BMI160_GyroZGetResult         
+000025fd  BMI160_MagXGetResult          
+0000262d  BMI160_MagYGetResult          
+0000265d  BMI160_MagZGetResult          
+0000268d  BMI160_AccelXYZGetResult      
+000026ab  BMI160_GyroXYZGetResult       
+000026b5  BMI160_MagXYZGetResult        
+000026bf  BMI160_GetDataStatus          
+000026cd  I2C_Init                      
+00002757  I2C_WriteSingle               
+0000278d  I2C_ReadSingle                
+000027bd  I2C_WriteMultiple             
+00002851  I2C_ReadMultiple              
+00002909  MultimodDAC_Init              
+000029e5  MultimodDAC_Write             
+00002a39  MultimodDAC_Read              
+00002ad1  SPI_Init                      
+00002b39  SPI_WriteSingle               
+00002b57  SPI_ReadSingle                
+00002b7f  SPI_WriteMultiple             
+00002bdf  SPI_ReadMultiple              
+00002c5d  GPIOPadConfigSet              
+00002dc9  Synth_Init                    
+00002e01  Synth_Trigger                 
+00002ed1  Synth_Next                    
+00002f25  PCA9555_GetInput              
+00002f57  PCA9555_SetPinDir             
+00002f9b  PCA9555_SetPinPol             
+00002fdf  PCA9555_SetOutput             
+00003023  PCA9555_ReadReg               
+0000308d  main                          
+000031a5  G8RTOS_InitFIFO               
+000031eb  G8RTOS_ReadFIFO               
+00003257  G8RTOS_WriteFIFO              
+000032d5  JOYSTICK_Init                 
+00003369  JOYSTICK_IntEnable            
+00003391  JOYSTICK_GETXY                
+000033fd  SysCtlClockGet                
+00003515  PCA9956b_Init                 
+000035c1  PCA9956b_WriteRegister        
+000035e9  PCA9956b_SetLED               
+0000360d  PCA9956b_Clear                
+00003625  SysCtlClockSet                
+00003719  UART_Init                     
+00003769  UART_BeagleBone_Init          
+000037e5  G8RTOS_InitSemaphore          
+00003803  G8RTOS_WaitSemaphore          
+00003845  G8RTOS_SignalSemaphore        
+00003895  __aeabi_memcpy                
+00003895  __aeabi_memcpy4               
+00003895  __aeabi_memcpy8               
+00003895  memcpy                        
+00003931  MultimodButtons_Init          
+0000397d  MultimodButtons_Get           
+000039b9  ADCSequenceStepConfigure      
+00003a33  __aeabi_memclr                
+00003a33  __aeabi_memclr4               
+00003a33  __aeabi_memclr8               
+00003a35  __aeabi_memset                
+00003a35  __aeabi_memset4               
+00003a35  __aeabi_memset8               
+00003a3b  memset                        
+00003aad  IntEnable                     
+00003b15  __TI_decompress_lzss          
+00003b7d  TimerConfigure                
+00003bdd  GPIOIntTypeSet                
+00003c39  G8RTOS_Start                  
+00003c5b  PendSV_Handler                
+00003c85  ADCSequenceConfigure          
+00003cd3  __aeabi_idiv0                 
+00003cd3  __aeabi_ldiv0                 
+00003cd5  GPIOPinConfigure              
+00003d21  I2CMasterInitExpClk           
+00003d6d  UARTConfigSetExpClk           
+00003db5  __TI_auto_init_nobinit_nopinit
+00003df9  __aeabi_uidiv                 
+00003df9  __aeabi_uidivmod              
+00003e39  SSIConfigSetExpClk            
+00003e75  SysCtlPeripheralPresent       
+00003ead  SysCtlPeripheralReady         
+00003ee5  IntRegister                   
+00003f19  SysCtlPeripheralEnable        
+00003f4d  _c_int00_noargs               
+00003f81  ADCIntStatus                  
+00003faf  GPIODirModeSet                
+00003fdd  IntPrioritySet                
+00004001  UARTDisable                   
+00004021  ADCSequenceDataGet            
+00004041  SysTickIntRegister            
+0000405d  GPIOPinTypeGPIOOutput         
+00004077  ADCProcessorTrigger           
+0000408f  GPIOPinTypeADC                
+000040a5  GPIOPinTypeGPIOInput          
+000040bb  GPIOPinTypeI2C                
+000040d1  GPIOPinTypeI2CSCL             
+000040e7  GPIOPinTypeSSI                
+000040fd  GPIOPinTypeUART               
+00004115  SysTickEnable                 
+00004129  SysTickIntEnable              
+0000413d  UARTEnable                    
+00004151  TimerLoadSet                  
+00004165  SysTickPeriodSet              
+00004175  ADCHardwareOversampleConfigure
+00004183  ADCSequenceDisable            
+00004191  ADCSequenceEnable             
+0000419f  StartCriticalSection          
+000041a7  EndCriticalSection            
+000041ad  GPIOIntDisable                
+000041bb  TimerEnable                   
+000041c9  __TI_decompress_none          
+000041d7  GPIOIntEnable                 
+000041e3  SSIDataGet                    
+000041ef  __TI_zero_init                
+000041fb  ResetISR                      
+00004207  ADCIntClear                   
+00004211  I2CMasterEnable               
+0000421b  SSIDataPut                    
+00004225  SSIDisable                    
+0000422f  SSIEnable                     
+00004239  UARTCharGet                   
+00004243  UARTCharPut                   
+0000424d  UARTFIFOEnable                
+00004257  I2CMasterBusy                 
+0000425f  I2CMasterSlaveAddrSet         
+00004267  SSIBusy                       
+0000426f  TimerIntEnable                
+00004277  GPIOIntClear                  
+0000427d  GPIOPinWrite                  
+00004283  SSIClockSourceSet             
+00004289  SysCtlDelay                   
+0000428f  I2CMasterControl              
+00004293  I2CMasterDataGet              
+00004297  I2CMasterDataPut              
+0000429b  TimerIntClear                 
+0000429f  _system_pre_init              
+000042a3  C$$EXIT                       
+000042a3  abort                         
+000047b8  __TI_Handler_Table_Base       
+000047c4  __TI_Handler_Table_Limit      
+000047d8  __TI_CINIT_Base               
+000047f0  __TI_CINIT_Limit              
 20000000  __start___llvm_prf_cnts       
 20000000  __stop___llvm_prf_cnts        
 20000000  g_pfnRAMVectors               
@@ -777,4 +785,4 @@ ffffffff  binit
 UNDEFED   __mpu_init                    
 UNDEFED   _system_post_cinit            
 
-[233 symbols]
+[236 symbols]
