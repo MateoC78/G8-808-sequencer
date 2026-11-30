@@ -177,23 +177,12 @@ void Read_Buttons(void) {
 
         pressed = buttons & (uint8_t)~prev_buttons;
         prev_buttons = buttons;
+        uint8_t curr = CELL(cursorTrack, cursorStep);
 
         // map buttons to their functions
-        if (pressed & BTN_SW1){
-            // play 
-            seq.playing = !seq.playing;
-            G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_STATUS, 0));
-        }
-        if ((pressed & BTN_SW2) && seq.bpm > BPM_MIN){
-            // BPM down
-            seq.bpm -= 5;
-            G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_STATUS, 0));
-        }     
-        if ((pressed & BTN_SW3) && seq.bpm < BPM_MAX){
-            // BPM up
-            seq.bpm += 5;
-            G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_STATUS, 0));
-        }     
+        if (pressed & BTN_SW1) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_TOGGLE, curr));
+        if (pressed & BTN_SW2) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_ACCENT, curr));   
+        if (pressed & BTN_SW3) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_PLAY, 0)); 
         if (pressed & BTN_SW4){
             demo = (demo + 1) % NUM_DEMOS;
             pattern.steps[TRACK_KICK] = demoKick[demo];
@@ -246,6 +235,44 @@ void Cursor_Thread(void) {
         cursorTrack = (uint8_t)t;
         cursorStep = (uint8_t)s;
         G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_CURSOR, CELL(t,s)));
+    }
+}
+
+void Edit_Thread(void) {
+    while(1) {
+        uint32_t msg = (uint32_t)G8RTOS_ReadFIFO(EDIT_FIFO);
+        uint16_t val = EDIT_MSG_VALUE(msg);
+        uint8_t t = CELL_TRACK(val);
+        uint8_t s = CELL_STEP(val);
+        uint16_t bit = (uint16_t)(1u << s);
+
+        switch (EDIT_MSG_TYPE(msg)) {
+            case EDIT_TOGGLE:
+                if (t >= NUM_TRACKS) break;
+                pattern.steps[t] ^= bit;
+                if (!(pattern.steps[t] & bit)) pattern.accent[t] &= (uint16_t)~bit;
+                else if (!seq.playing) Synth_Trigger(t, false);
+                G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_CELL, val));
+                break;
+            case EDIT_ACCENT:
+                if (t >= NUM_TRACKS) break;
+                pattern.accent[t] ^= bit;
+                if (!(pattern.accent[t] & bit)) pattern.steps[t] |= bit;
+                else if (!seq.playing) Synth_Trigger(t, (pattern.accent[t] & bit) != 0);
+                G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_CELL, val));
+                break;            
+            case EDIT_PLAY:
+                seq.playing = !seq.playing;
+                G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_STATUS, 0));
+                break;
+            case EDIT_BPM:
+                int32_t bpm = (int32_t)seq.bpm + (int16_t)val;
+                if (bpm < BPM_MIN) bpm = BPM_MIN;
+                if (bpm > BPM_MAX) bpm = BPM_MAX;
+                seq.bpm = (uint16_t)bpm;
+                G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_STATUS, 0));
+                break;
+        }
     }
 }
 

@@ -30,7 +30,7 @@
 #define DAC_MID             2048
 #define MASTER_VOLUME       256
 
-// UI message macros
+// UI message macros, used to send formatted data through UI_FIFO
 #define UI_MSG(type, value) (((uint32_t)(type) << 8) | (uint16_t)(value))
 #define UI_MSG_VALUE(msg)   ((uint8_t)(msg))
 #define UI_MSG_TYPE(msg)    ((uint8_t)((msg) >> 8))     // gives message types seen below
@@ -39,6 +39,16 @@
 #define UI_PATTERN          3
 #define UI_CELL             4
 #define UI_CURSOR           5
+
+// EDIT message macros, used to send formatted data through EDIT_FIFO
+#define EDIT_MSG(type, value) (((uint32_t)(type) << 8) | (uint16_t)(value))
+#define EDIT_MSG_VALUE(msg)   ((uint8_t)(msg))
+#define EDIT_MSG_TYPE(msg)    ((uint8_t)((msg) >> 8))     // gives message types seen below
+#define EDIT_TOGGLE         1       // value = CELL(track, step): step on/off
+#define EDIT_ACCENT         2       // value = CELL(track, step): accent on/off
+#define EDIT_PLAY           3       // play / stop
+#define EDIT_BPM            4 
+
 
 // Grid position, track in top 4 bits and step in bottom 4
 #define CELL(track, step)   ((uint8_t)(((track) << 4) | ((step) & 0x0F)))
@@ -96,6 +106,7 @@ void Mix_Thread(void);
 void UI_Thread(void);
 void Read_Buttons(void);
 void Cursor_Thread(void);
+void Edit_Thread(void);
 void seq_init(void);
 
 /*******************************Background Threads**********************************/

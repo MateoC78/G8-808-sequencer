@@ -48,6 +48,13 @@ void Synth_Trigger(uint8_t track, bool accent) {
             break;
 
         // add other drum sounds here
+        case TRACK_SNARE:       // short 180 Hz body + longer noise "rattle"
+            v->phaseBase  = FREQ_TO_INC(180);
+            v->phaseSweep = FREQ_TO_INC(60);
+            v->pitchShift = 8;
+            v->amp        = 26000;
+            v->ampShift   = 9;
+            break;
         default:
             return;
     }
