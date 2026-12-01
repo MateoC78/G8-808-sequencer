@@ -117,7 +117,9 @@ void UI_DrawScreen(void) {
     for (beat = 0; beat < 4; beat++)                         // beat numbers under the grid
         UI_Number(GRID_X + beat * 4 * STEP_W + 2, GRID_Y + NUM_TRACKS * ROW_H + 2, beat + 1, 1, 2, UI_GRAY, UI_BLACK);
 
-    UI_Text(8, 232, "SW1 PLAY-STOP", 2, UI_GRAY, UI_BLACK);
-    UI_Text(8, 248, "SW2 SLOWER  SW3 FASTER", 2, UI_GRAY, UI_BLACK);
-    UI_Text(8, 264, "SW4 NEXT PATTERN", 2, UI_GRAY, UI_BLACK);
+    UI_Text(8, 220, "SW1 TOGGLE", 2, UI_GRAY, UI_BLACK);
+    UI_Text(8, 236, "SW2 ACCENT", 2, UI_GRAY, UI_BLACK);
+    UI_Text(8, 252, "SW3 PLAY/STOP", 2, UI_GRAY, UI_BLACK);
+    UI_Text(8, 268, "SW4 NEXT PATTERN", 2, UI_GRAY, UI_BLACK);
+
 }

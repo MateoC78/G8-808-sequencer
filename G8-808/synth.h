@@ -22,12 +22,25 @@ enum {
 // Voice: control parameters used to synthesize a 'drum' sound from sine wave
 typedef struct {
     bool active;
-    uint32_t phase;
-    uint32_t phaseBase;
-    uint32_t phaseSweep;
-    uint8_t pitchShift;
-    uint32_t amp;
-    uint8_t ampShift;
+    uint8_t track;
+
+    // tone
+    uint32_t phase;         // position in sine table
+    uint32_t phaseBase;     // phase step per sample for the final pitch
+    uint32_t phaseSweep;    // extra pitch that dies away quickly
+    uint8_t pitchShift;     // how fast the pitch falls
+    uint32_t amp;           // tone loudness
+    uint8_t ampShift;       // how fast the tone fades away
+
+    //noise 
+    uint32_t noiseAmp;      // noise loudness
+    uint8_t noiseShift;     // how fast the noise fades
+    bool highPass;          // used for hats and claps
+    int32_t lowState;       // low-pass state subtracted to make high-pass
+
+    // used for clap 
+    uint8_t burstsLeft;
+    uint16_t burstTimer;
 } Voice;
 
 void Synth_Init(void);

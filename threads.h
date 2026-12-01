@@ -25,7 +25,7 @@
 // Audio
 #define BLOCK_SIZE          64
 #define BPM_MIN             60
-#define BPM_MAX             200
+#define BPM_MAX             250
 #define BPM_DEFAULT         120
 #define DAC_MID             2048
 #define MASTER_VOLUME       256
@@ -41,9 +41,9 @@
 #define UI_CURSOR           5
 
 // EDIT message macros, used to send formatted data through EDIT_FIFO
-#define EDIT_MSG(type, value) (((uint32_t)(type) << 8) | (uint16_t)(value))
-#define EDIT_MSG_VALUE(msg)   ((uint8_t)(msg))
-#define EDIT_MSG_TYPE(msg)    ((uint8_t)((msg) >> 8))     // gives message types seen below
+#define EDIT_MSG(type, value) (((uint32_t)(type) << 16) | ((uint32_t)(value) & 0xFFFF))
+#define EDIT_MSG_VALUE(msg)   ((uint16_t)(msg))
+#define EDIT_MSG_TYPE(msg)    ((uint8_t)((msg) >> 16))     // gives message types seen below
 #define EDIT_TOGGLE         1       // value = CELL(track, step): step on/off
 #define EDIT_ACCENT         2       // value = CELL(track, step): accent on/off
 #define EDIT_PLAY           3       // play / stop

@@ -36,6 +36,7 @@ static const uint16_t demoAccent[] = {0x0001, 0x0101, 0x0101, 0x0001};
 static volatile uint8_t cursorTrack = 0;
 static volatile uint8_t cursorStep = 0;
 
+static volatile uint8_t buttonsHeld = 0;
 /*********************************Global Variables**********************************/
 
 /********************************Public Functions***********************************/
@@ -177,64 +178,24 @@ void Read_Buttons(void) {
 
         pressed = buttons & (uint8_t)~prev_buttons;
         prev_buttons = buttons;
+        buttonsHeld = buttons;
         uint8_t curr = CELL(cursorTrack, cursorStep);
 
         // map buttons to their functions
-        if (pressed & BTN_SW1) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_TOGGLE, curr));
-        if (pressed & BTN_SW2) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_ACCENT, curr));   
-        if (pressed & BTN_SW3) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_PLAY, 0)); 
-        if (pressed & BTN_SW4){
-            demo = (demo + 1) % NUM_DEMOS;
-            pattern.steps[TRACK_KICK] = demoKick[demo];
-            pattern.accent[TRACK_KICK] = demoAccent[demo];
-            G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_PATTERN, 0));
-        }
+        if (pressed & BTN_SW1) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_TOGGLE, curr));    // Toggle step
+        if (pressed & BTN_SW2) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_ACCENT, curr));    // Toggle accent
+        if (pressed & BTN_SW3) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_PLAY, 0));         // Play/stop
+        // switch 4 handled in joystick thread
+
+        // if (pressed & BTN_SW4){
+        //     demo = (demo + 1) % NUM_DEMOS;
+        //     pattern.steps[TRACK_KICK] = demoKick[demo];
+        //     pattern.accent[TRACK_KICK] = demoAccent[demo];
+        //     G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_PATTERN, 0));
+        // }
 
         GPIOIntClear(GPIO_PORTE_BASE, GPIO_INT_PIN_4);
         GPIOIntEnable(GPIO_PORTE_BASE, GPIO_INT_PIN_4); 
-    }
-}
-
-void Cursor_Thread(void) {
-    int8_t lastDx = 0;
-    int8_t lastDy = 0;
-    uint32_t nextRepeat = 0;
-
-    while(1) {
-        uint32_t xy = (uint32_t)G8RTOS_ReadFIFO(JOYSTICK_FIFO);
-        int32_t x = (int32_t)((xy >> 16) & 0xFFF) - JOYSTICK_CENTER;
-        int32_t y = (int32_t)(xy & 0xFFF) - JOYSTICK_CENTER;
-
-        int8_t dx = 0, dy = 0;
-        if (x > JOY_THRESHOLD || x < -JOY_THRESHOLD || y > JOY_THRESHOLD || y < -JOY_THRESHOLD) {
-            if ((x < 0 ? -x : x) > (y < 0 ? -y : y)) dx = (x > 0) ? -1 : 1;
-            else                                     dy = (y > 0) ? 1 : -1;   // + = up
-        }
-
-
-        bool move = false;
-        if (dx != lastDx || dy != lastDy) {
-            move = (dx || dy);
-            nextRepeat = SystemTime + REPEAT_DELAY;
-        } else if ((dx || dy) && (int32_t)(SystemTime - nextRepeat) >= 0) {
-            move = true;
-            nextRepeat = SystemTime + REPEAT_RATE;
-        }
-
-        lastDx = dx;
-        lastDy = dy;
-
-        if (!move) continue;
-
-        int8_t t = (int8_t)cursorTrack - dy;
-        int8_t s = (int8_t)cursorStep + dx;
-        if (t < 0) t = 0;
-        if (t >= NUM_TRACKS) t = NUM_TRACKS - 1;
-        s &= 15;
-
-        cursorTrack = (uint8_t)t;
-        cursorStep = (uint8_t)s;
-        G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_CURSOR, CELL(t,s)));
     }
 }
 
@@ -257,7 +218,7 @@ void Edit_Thread(void) {
             case EDIT_ACCENT:
                 if (t >= NUM_TRACKS) break;
                 pattern.accent[t] ^= bit;
-                if (!(pattern.accent[t] & bit)) pattern.steps[t] |= bit;
+                if (pattern.accent[t] & bit) pattern.steps[t] |= bit;
                 else if (!seq.playing) Synth_Trigger(t, (pattern.accent[t] & bit) != 0);
                 G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_CELL, val));
                 break;            
@@ -273,6 +234,76 @@ void Edit_Thread(void) {
                 G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_STATUS, 0));
                 break;
         }
+    }
+}
+
+// void Cursor_Thread(void) {
+//     uint32_t nextRepeat = 0;
+
+//     while(1) {
+//         uint32_t xy = (uint32_t)G8RTOS_ReadFIFO(JOYSTICK_FIFO);
+//         int32_t y = (int32_t)(xy & 0xFFF) - JOYSTICK_CENTER;
+
+//         int8_t dy = 0;
+//         if (y > JOY_THRESHOLD || y < -JOY_THRESHOLD) {
+//             dy = (y < 0) ? -1 : 1;
+//         }
+
+//         if (buttonsHeld & BTN_SW4 && (int32_t)(SystemTime - nextRepeat) >= 0) {
+//             if (dy) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_BPM, (dy * 5)));
+//             nextRepeat = SystemTime + 200;
+//             continue;
+//         }
+//     }
+// }
+
+void Cursor_Thread(void) {
+    int8_t lastDx = 0;
+    int8_t lastDy = 0;
+    uint32_t nextRepeat = 0;
+    uint32_t nextBpmRepeat = 0;
+
+    while(1) {
+        uint32_t xy = (uint32_t)G8RTOS_ReadFIFO(JOYSTICK_FIFO);
+        int32_t x = (int32_t)((xy >> 16) & 0xFFF) - JOYSTICK_CENTER;
+        int32_t y = (int32_t)(xy & 0xFFF) - JOYSTICK_CENTER;
+
+        int8_t dx = 0, dy = 0;
+        if (x > JOY_THRESHOLD || x < -JOY_THRESHOLD || y > JOY_THRESHOLD || y < -JOY_THRESHOLD) {
+            if ((x < 0 ? -x : x) > (y < 0 ? -y : y)) dx = (x > 0) ? -1 : 1;
+            else                                     dy = (y > 0) ? 1 : -1;
+        }
+
+
+        bool move = false;
+        if (dx != lastDx || dy != lastDy) {
+            move = (dx || dy);
+            nextRepeat = SystemTime + REPEAT_DELAY;
+        } else if ((dx || dy) && (int32_t)(SystemTime - nextRepeat) >= 0) {
+            move = true;
+            nextRepeat = SystemTime + REPEAT_RATE;
+        }
+
+        lastDx = dx;
+        lastDy = dy;
+
+        if (!move) continue;
+
+        if (buttonsHeld & BTN_SW4 && (int32_t)(SystemTime - nextBpmRepeat) >= 0) {
+            if (dy) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_BPM, (dy * 5)));
+            nextBpmRepeat = SystemTime + 200;
+            continue;
+        }
+
+        int8_t t = (int8_t)cursorTrack - dy;
+        int8_t s = (int8_t)cursorStep + dx;
+        if (t < 0) t = 0;
+        if (t >= NUM_TRACKS) t = NUM_TRACKS - 1;
+        s &= 15;
+
+        cursorTrack = (uint8_t)t;
+        cursorStep = (uint8_t)s;
+        G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_CURSOR, CELL(t,s)));
     }
 }
 
