@@ -8,6 +8,7 @@
 #define AMP_NORMAL          42000
 #define AMP_ACCENT          65535
 #define AMP_OFF             256
+#define CLAP_GAP            160
 
 static const int16_t sineTable[256] = {
     0,    50,   100,   151,   201,   251,   300,   350,   399,   449,   497,   546,   594,   642,   690,   737,
@@ -31,14 +32,14 @@ static const int16_t sineTable[256] = {
 static Voice voices[NUM_TRACKS];
 static uint32_t noise = 0x12345678;
 
-// static int32_t Noise(void) {
-//     uint32_t x = noise;
-//     x ^= x << 13;
-//     x ^= x >> 17;
-//     x ^= x << 5;
-//     noise = x;
-//     return (int32_t)(x >> 20) - 2048;
-// }
+static int32_t Noise(void) {
+    uint32_t x = noise;
+    x ^= x << 13;
+    x ^= x >> 17;
+    x ^= x << 5;
+    noise = x;
+    return (int32_t)(x >> 20) - 2048;
+}
 
 void Synth_Init(void) {
     for (uint8_t i = 0; i < NUM_TRACKS; i++) voices[i].active = false;
@@ -78,9 +79,39 @@ void Synth_Trigger(uint8_t track, bool accent) {
             v->pitchShift = 8;
             v->amp = 20000;
             v->ampShift = 9;
-            // v->noiseAmp = 20000;
-            // v->noiseShift = 10;
+            v->noiseAmp = 20000;
+            v->noiseShift = 10;
             break;
+
+        case TRACK_CHAT:
+            v->noiseAmp = 18000;
+            v->noiseShift = 8;
+            v->highPass = true;
+            voices[TRACK_OHAT].active = false;
+            break;
+
+        case TRACK_OHAT:
+            v->noiseAmp = 16000;
+            v->noiseShift = 11;
+            v->highPass = true;
+            break;
+
+        case TRACK_CLAP:
+            v->noiseAmp = 26000;
+            v->noiseShift = 7;
+            v->highPass = true;
+            v->burstsLeft = 2;
+            v->burstTimer = CLAP_GAP;
+            break;
+
+        case TRACK_TOM: 
+            v->phaseBase = FREQ_TO_INC(110);
+            v->phaseSweep = FREQ_TO_INC(80);
+            v->pitchShift = 9;
+            v->amp = 36000;
+            v->ampShift = 10;
+            break;
+
         default:
             return;
     }
@@ -99,15 +130,21 @@ static int32_t Voice_Next(Voice *v) {
         out += ((int32_t)sineTable[v->phase >> 24] * (int32_t)(v->amp >> 4)) >> 12;
     }
 
-    // if (v->noiseAmp >= AMP_OFF) {
-    //     int32_t n = Noise();
-    //     if (v->highPass) {                
-    //         v->lowState += (n - v->lowState) >> 2;
-    //         n -= v->lowState;
-    //     }
-    //     v->noiseAmp -= (v->noiseAmp >> v->noiseShift) + 1;
-    //     out += (n * (int32_t)(v->noiseAmp >> 4)) >> 12;
-    // }
+    if (v->burstsLeft && --v->burstTimer == 0) {
+        v->noiseAmp = 26000;
+        v->burstTimer = CLAP_GAP;
+        if (--v->burstsLeft == 0) v->noiseShift = 10;
+    }
+
+    if (v->noiseAmp >= AMP_OFF) {
+        int32_t n = Noise();
+        if (v->highPass) {                
+            v->lowState += (n - v->lowState) >> 2;
+            n -= v->lowState;
+        }
+        v->noiseAmp -= (v->noiseAmp >> v->noiseShift) + 1;
+        out += (n * (int32_t)(v->noiseAmp >> 4)) >> 12;
+    }
 
     if (v->amp < AMP_OFF && v->noiseAmp < AMP_OFF && v->burstsLeft == 0) {
         v->active = false;
