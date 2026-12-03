@@ -58,6 +58,7 @@ int main(void)
     G8RTOS_AddThread(Read_Buttons, 5, "buttons");
     G8RTOS_AddThread(Cursor_Thread, 5, "cursor");
     G8RTOS_AddThread(Edit_Thread, 5, "edits");
+    G8RTOS_AddThread(Tilt_Thread, 6, "tilt");
 
 
     // add periodic and aperiodic events here (check multimod_mic.h and multimod_buttons.h for defines)

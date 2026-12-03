@@ -21,6 +21,7 @@
 #define EDIT_FIFO           0
 #define JOYSTICK_FIFO       1
 #define UI_FIFO             2
+#define ACCEL_FIFO          3
 
 // Audio
 #define BLOCK_SIZE          64
@@ -68,6 +69,11 @@
 #define BTN_SW3              0x08
 #define BTN_SW4              0x10
 
+// Tilt filter
+#define TILT_DEADZONE       1500
+#define TILT_FULL           10000
+#define FILTER_MIN          4000
+
 /*************************************Defines***************************************/
 
 /***********************************Semaphores**************************************/
@@ -107,6 +113,7 @@ void UI_Thread(void);
 void Read_Buttons(void);
 void Cursor_Thread(void);
 void Edit_Thread(void);
+void Tilt_Thread(void);
 void seq_init(void);
 
 /*******************************Background Threads**********************************/

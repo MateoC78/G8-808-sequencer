@@ -37,6 +37,8 @@ static volatile uint8_t cursorTrack = 0;
 static volatile uint8_t cursorStep = 0;
 
 static volatile uint8_t buttonsHeld = 0;
+
+static volatile uint16_t filterTarget = 0xFFFF;
 /*********************************Global Variables**********************************/
 
 /********************************Public Functions***********************************/
@@ -66,6 +68,9 @@ void Idle_Thread(void) {
 }
 
 void Mix_Thread(void) {
+    uint32_t filterCoef = 0xFFFF;
+    int32_t lp1 = 0, lp2 = 0;
+
     bool wasPlaying = false;
     uint8_t i, j;
 
@@ -99,8 +104,13 @@ void Mix_Thread(void) {
                     seq.step = (seq.step + 1) & 15;
                 }
             }
-            // mix, scale and clip voices to 12 bits
-            int32_t sample = DAC_MID + ((Synth_Next() * MASTER_VOLUME) >> 8);
+            // mix voices and apply low pass filter
+            int32_t x = ((Synth_Next() * MASTER_VOLUME) >> 8);
+            filterCoef += ((int32_t)filterTarget - (int32_t)filterCoef) >> 8;
+            lp1 += ((x - lp1) * (int32_t)filterCoef) >> 16;
+            lp2 += ((lp1 - lp2) * (int32_t)filterCoef) >> 16;
+
+            int32_t sample = DAC_MID + lp2;
             if (sample < 0) sample = 0;
             if (sample > 4095) sample = 4095;
             out[i] = (uint16_t)sample;
@@ -187,12 +197,12 @@ void Read_Buttons(void) {
         if (pressed & BTN_SW3) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_PLAY, 0));         // Play/stop
         // switch 4 handled in joystick thread
 
-        // if (pressed & BTN_SW4){
-        //     demo = (demo + 1) % NUM_DEMOS;
-        //     pattern.steps[TRACK_KICK] = demoKick[demo];
-        //     pattern.accent[TRACK_KICK] = demoAccent[demo];
-        //     G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_PATTERN, 0));
-        // }
+        if (pressed & BTN_SW4){
+            demo = (demo + 1) % NUM_DEMOS;
+            pattern.steps[TRACK_KICK] = demoKick[demo];
+            pattern.accent[TRACK_KICK] = demoAccent[demo];
+            G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_PATTERN, 0));
+        }
 
         GPIOIntClear(GPIO_PORTE_BASE, GPIO_INT_PIN_4);
         GPIOIntEnable(GPIO_PORTE_BASE, GPIO_INT_PIN_4); 
@@ -237,26 +247,6 @@ void Edit_Thread(void) {
     }
 }
 
-// void Cursor_Thread(void) {
-//     uint32_t nextRepeat = 0;
-
-//     while(1) {
-//         uint32_t xy = (uint32_t)G8RTOS_ReadFIFO(JOYSTICK_FIFO);
-//         int32_t y = (int32_t)(xy & 0xFFF) - JOYSTICK_CENTER;
-
-//         int8_t dy = 0;
-//         if (y > JOY_THRESHOLD || y < -JOY_THRESHOLD) {
-//             dy = (y < 0) ? -1 : 1;
-//         }
-
-//         if (buttonsHeld & BTN_SW4 && (int32_t)(SystemTime - nextRepeat) >= 0) {
-//             if (dy) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_BPM, (dy * 5)));
-//             nextRepeat = SystemTime + 200;
-//             continue;
-//         }
-//     }
-// }
-
 void Cursor_Thread(void) {
     int8_t lastDx = 0;
     int8_t lastDy = 0;
@@ -289,9 +279,8 @@ void Cursor_Thread(void) {
 
         if (!move) continue;
 
-        if (buttonsHeld & BTN_SW4 && (int32_t)(SystemTime - nextBpmRepeat) >= 0) {
+        if (buttonsHeld & BTN_SW4) { 
             if (dy) G8RTOS_WriteFIFO(EDIT_FIFO, EDIT_MSG(EDIT_BPM, (dy * 5)));
-            nextBpmRepeat = SystemTime + 200;
             continue;
         }
 
@@ -304,6 +293,30 @@ void Cursor_Thread(void) {
         cursorTrack = (uint8_t)t;
         cursorStep = (uint8_t)s;
         G8RTOS_WriteFIFO(UI_FIFO, UI_MSG(UI_CURSOR, CELL(t,s)));
+    }
+}
+
+void Tilt_Thread(void) {
+    int32_t smooth = 0;
+
+    while(1) {
+        G8RTOS_WaitSemaphore(&sem_I2CA);
+        int16_t raw = BMI160_AccelXGetResult();
+        G8RTOS_SignalSemaphore(&sem_I2CA);
+
+        smooth += ((int32_t)raw - smooth) >> 3;
+
+        // how far tilted, 0 (level) .. 1024 (fully tilted), either direction
+        int32_t mag = (smooth < 0) ? -smooth : smooth;
+        int32_t t = (mag - TILT_DEADZONE) * 1024 / (TILT_FULL - TILT_DEADZONE);
+        if (t < 0) t = 0;
+        if (t > 1024) t = 1024;
+
+        // squared curve feels more even to the ear than a straight line
+        int32_t amount = (t * t) >> 10;                 // 0..1024
+        filterTarget = (uint16_t)(65535 - ((65535 - FILTER_MIN) * amount >> 10));
+
+        sleep(20);
     }
 }
 
