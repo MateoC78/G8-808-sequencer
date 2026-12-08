@@ -27,7 +27,7 @@ int main(void)
     SysCtlClockSet(SYSCTL_SYSDIV_2_5 | SYSCTL_USE_PLL | SYSCTL_OSC_MAIN | SYSCTL_XTAL_16MHZ);
 
     // you might want a delay here (~10 ms) to make sure the display has powered up
-    SysCtlDelay(SysCtlClockGet() / 300);   // ~10 ms (SysCtlDelay = 3 cycles/loop)
+    SysCtlDelay(SysCtlClockGet() / 300);  
 
     // initialize the G8RTOS framework
     Multimod_Init();
@@ -42,9 +42,7 @@ int main(void)
     G8RTOS_InitSemaphore(&sem_I2CA,1);
     G8RTOS_InitSemaphore(&sem_SPIA,1);
     G8RTOS_InitSemaphore(&sem_Buttons,0);
-    //G8RTOS_InitSemaphore(&sem_Joystick,1);
     G8RTOS_InitSemaphore(&sem_Mix,0);
-
 
     // FIFOs:
     G8RTOS_InitFIFO(EDIT_FIFO);

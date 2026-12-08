@@ -21,7 +21,6 @@
 #define EDIT_FIFO           0
 #define JOYSTICK_FIFO       1
 #define UI_FIFO             2
-#define ACCEL_FIFO          3
 
 // Audio
 #define BLOCK_SIZE          64
