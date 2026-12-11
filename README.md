@@ -1,5 +1,3 @@
-README
- · MD
 # G8-808: Real-Time Drum Machine
  
 A 16-step, 6-track drum machine inspired by the Roland TR-808. It runs on a TM4C123 LaunchPad with the Multimod board, on **G8RTOS**, a small preemptive real-time OS I wrote during EEL 4745C (Microprocessor Applications II) at the University of Florida.
@@ -165,14 +163,6 @@ Final_project/
 2. Import the project into CCS and make sure the include and library paths point to your TivaWare install (`driverlib`).
 3. Build and flash to the LaunchPad with the Multimod board attached.
 4. Plug a speaker or headphones into the Multimod audio jack.
- 
-## Milestones
- 
-- [x] **M1:** 16 kHz audio engine, ping-pong buffer, sample-counted sequencer, LCD grid and playhead
-- [x] **M2:** joystick cursor, button editing through `Edit_Thread`, accents, tempo control, all six drums
-- [x] **M3:** tilt-controlled low-pass filter
- 
-The LED matrix and the BeagleBone USB-MIDI link from the original proposal were dropped. Neither made the sequencer more useful to play, so the time went into the filter instead.
  
 ## Ideas for later
  
