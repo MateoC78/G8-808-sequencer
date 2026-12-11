@@ -43,7 +43,7 @@ int main(void)
     G8RTOS_InitSemaphore(&sem_SPIA,1);
     G8RTOS_InitSemaphore(&sem_Buttons,0);
     G8RTOS_InitSemaphore(&sem_Mix,0);
-
+    
     // FIFOs:
     G8RTOS_InitFIFO(EDIT_FIFO);
     G8RTOS_InitFIFO(JOYSTICK_FIFO);
